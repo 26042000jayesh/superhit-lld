@@ -1,0 +1,108 @@
+M1: the wrong total { code: 409, error: 'price_changed', total: 52100 } | ten taps at once {"200":9,"201":1} | orders 1 | someone else's cart 404
+M1: the price goes up. Old bill the same: true [["Dish 1",22000,1],["Dish 1",10000,2],["Dish 2",10100,1]]
+M1: she saw 10000 { code: 409, error: 'price_changed', total: 99900 }
+M1: sold out while in the cart { code: 409, error: 'sold_out', items: [ 'Dish 1' ] }
+M1: 200 orders while the price jumps 40 times {"201":87,"409":113} | charged something she did not see 0 | price changes {"undefined":40}
+M1: 30 price changes at once: the copy matches the dishes true
+M1: place order, cut after each of 6 steps: something left behind 0 times
+M1: menus a second, on 2 CPUs: from the copy 12579 a second | 80 dishes with their extras 5802 a second
+M2: ₹1,000 among three 33334,33333,33333 | 1,000 random splits that do not add up 0
+M2: 1,000 splits, each share just rounded: wrong 696
+M2: ten times the same request {"200":9,"201":1} | 1: 666.66, 2: -333.33, 3: -333.33
+M2: dinner was ₹1,500, two people correct it at once {"201":1,"409":1} | 1: 1000, 2: -500, 3: -500
+M2: corrected again, to ₹1,200 1: 800, 2: -400, 3: -400 | rows kept 3
+M2: 3 pays 1 back ₹400 201 1: 400, 2: -400, 3: 0
+M2: 300 expenses at once {"201":300} | expenses that do not add up to zero 0 | sum of all balances INR 0,THB 0
+M2: she leaves while someone adds her to a dinner, 100 times { 'leave 200, add 409': 42, 'leave 409, add 201': 58 } | left with a debt 0
+M2: add, cut after each of 4 steps: something left behind 0 times
+M2: balances of a circle with 2 lakh entries 57 ms
+M2: with 10,000 entries 21.4 ms
+M3: ship and cancel at once, 200 times {
+  'ship 409, cancel 200, now cancelled': 121,
+  'ship 200, cancel 409, now shipped': 79
+} | wrong messages 0
+M3: customer ships 403 | 20 times at once {"200":20} | lines of history 1 | messages 1
+M3: shuffled news for 100 parcels: wrong at the end 0 | delivered more than once 0 | news for a cancelled one accepted false
+M3: three parcels, one has left. Cancel: { code: 409, cancelled: 2, onTheWay: 1 } shipped,cancelled,cancelled | refunds 2 | again { code: 409, cancelled: 0, onTheWay: 1 }
+M3: two people change the address, both saw version 1 {"200":1,"412":1}
+M3: new address while it is packed, 100 times { 'address 409, pack 200': 41, 'address 200, pack 200': 59 }
+M3: ship, cut after each of 5 steps: something left behind 0 times
+M3: 1 lakh parcels, the ones stuck for days 0.35 ms
+M3: moves a second, each on its own order 1964 a second
+M4: 50 people want one seat {"201":1,"409":49} | rows for it 1
+M4: 500 people, 1 to 4 seats each of the same 40 {"201":24,"409":476} | deadlocks, tried again 22 | sold twice 0 | bookings with only some of their seats 0
+M4: a seat from another screen no_such_seat | left behind 0 | 11 seats 400
+M4: the bank says yes ten times {"confirmed":1,"repeat":9}
+M4: a second tab, another key refund | the same key again ER_DUP_ENTRY
+M4: paid and expired at once, 200 times {
+  'confirmed, share confirmed, seat kept': 189,
+  'refund, share expired, seat free': 11
+}
+M4: late money, nobody else came, no job confirmed
+M4: the job is stopped, the hold is over, the next person 201 | then her late money refund | old rows kept as history 2
+M4: four friends, three pay confirmed,confirmed,confirmed | shares confirmed,confirmed,confirmed,expired | a stranger takes seat 4 201 and seat 3 409 | refunds 0
+M4: hold, cut after each of 4 steps: left behind 0
+M4: paid, cut after each of 2 steps: half saved 0 | then confirmed
+M4: on 2 CPUs, a second: seat maps of 300 seats 1777 a second | a taken seat, refused 1364 a second | free seats held 2254 a second
+M4: sold twice, in everything above 0
+M5: 100 people, 20 rooms, the same 3 nights {"201":20,"409":80} | over the limit 0, count wrong 0 | the morning she leaves is still free: 0
+M5: 400 people, 1 to 5 random nights, 10 rooms {"201":91,"409":309} | over the limit 0, count wrong 0 | deadlocks, tried again 0
+M5: wrong price { code: 409, error: 'price_changed', total: 1900000 } | nights that are not on sale yet 404
+M5: ten workers give one hold back {"false":9,"true":1} | booked now 0
+M5: all full, one hold is over, the job is stopped: the next person 201 | and one more 409
+M5: 30 wedding guests for 10 kept rooms {"201":10,"409":20} | 30 others for the 10 left {"201":10,"409":20} | over the limit 0, count wrong 0
+M5: 4 guests cancel while the block ends (5 times at once) false,true,false,false,false,true,true | booked 16 | over the limit 0, count wrong 0 | a guest after that block_over
+M5: hold, cut after each of 4 steps: something left behind 0 times
+M5: holds a second, everyone wants the same 3 nights 706 a second
+M6: 10,000 people, 100 phones {"201":100,"202":200,"409":9700} | seconds 3.7 | in the table { held: 100, waiting: 200 } | stock 0
+M6: one person, 20 taps {"200":19,"201":1} | phones left 4 | before it starts not_started
+M6: 6 holds end, 3 workers each {"nothing":12,"passed on":6} | { held: 10, lost: 6, waiting: 24 } | told 6 | the first in line got it 10 | stock 0
+M6: money and the end of the hold at once, 200 times {
+  'refund, hold: back on sale, stock 1': 115,
+  'yours, hold: nothing, stock 0': 85
+}
+M6: the bank says yes ten times {"yours":1,"repeat":9} | pack messages 1 | second tab refund
+M6: someone joins the line just as a phone comes back, 100 times: waiting next to a free phone 0
+M6: claim, cut after each of 3 steps: something left behind 0 times
+M6: on 2 CPUs: phones claimed a second 980 a second
+M6: "sold out" a second 9828 a second
+M6: the same, with a counter in memory in front 26810 a second
+M7: 20 drivers accept one ride at once {"201":1,"409":19} | trips 1
+M7: one driver accepts two rides at once, 100 times { '201,on_a_trip': 100 } | two trips, or a ride left hanging 0
+M7: 20 rides ring one driver: his phone rings 1 time
+M7: he taps after 15 seconds { code: 410, error: 'too_late' } | the next ride can ring him true
+M7: he taps Accept 10 times {"200":9,"201":1} | while on a trip his phone rings false
+M7: the rider cancels as he accepts, 200 times { 'accept 201, cancel true': 84, 'accept 409, cancel true': 116 } | a driver left on an empty trip 0
+M7: 10 riders want the 2 seats left {"false":8,"true":2} | seats left 0
+M7: the first one gets out: seats 1 active 1
+M7: the last two get out at once: active null seats 3
+M7: one joins as the only rider gets out, 100 times: a rider in a finished trip 0
+M7: accept, cut after each of 5 steps: something left behind 0 times
+M7: places saved in MySQL a second, on 2 CPUs 7275 a second
+M7: and in memory, a second 9625495
+M8: the same event ten times at once {"repeat":9,"new":1} | badge 1 | pushes waiting 1
+M8: one notification read ten times at once {"0":9,"1":1} | badge 299
+M8: 40 reads and 40 new ones at once: errors 0 | badge 60 really unread 60
+M8: "read all" as a new one arrives, 50 times: the new one lost 0
+M8: 90 of her own and 4 announcements, many at the same moment: shown 94 different 94 in 14 pages | badge 5
+M8: the SMS company is down todo after 1 try,todo after 1 try
+M8: it is back after 3 hours otp late, bill sent
+M8: 5 workers, 200 pushes: sent 200 different 200 | deadlocks before sending 0 | left 0
+M8: notify, cut after each of 4 steps: something left behind 0 times
+M8: unread of a person with 1 lakh notifications: counted 82 ms | kept 0.15 ms
+M8: one message to 1 lakh people, a row for each: 1.3 s, so 50 lakh: 65 s
+M8: notify, a second, on 2 CPUs 3079 a second
+M9: the bank says yes ten times {"repeat":9,"added":1} | balance 100000
+M9: 50 payments of ₹100 at once from ₹1,000 {"201":10,"409":40} | left 0
+M9: ten taps with one key {"200":9,"201":1} | the same key, another amount 422
+M9: 100 pairs pay each other at the same moment {"201":200}
+M9: 2,000 random payments among 20 people {"201":1552,"409":448} | sum of all wallets 0, below zero 0, balance differs from its entries 0
+M9: a cab holds ₹500. The balance did not change | spend everything not_enough | all but ₹500 201
+M9: the ride cost ₹320, sent ten times {"200":9,"201":1} | left 18000 | more than held more_than_held
+M9: the cab never came, the hold is over: she can spend it 201 | and then the cab asks for it not_enough | hold still open
+M9: 20 holds of ₹100 and 20 payments of ₹100 at once, from ₹1,000 10 worked, 30 refused
+M9: two people change the limit, both saw version 1 200,412 | sum of all wallets 0, below zero 0, balance differs from its entries 0
+M9: transfer, cut after each of 7 steps: something left behind 0 times
+M9: payments a second, on 2 CPUs: everyone pays one shop 522 a second
+M9: between different people 1525 a second
+M9: one shop, whose balance is added up later 2496 a second

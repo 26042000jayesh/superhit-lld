@@ -1,0 +1,32 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="Two houses each keep a card with her city, and the cards disagree. One card crosses over, the first house lights up, and the fact has one home.">
+<style>
+.s7.play .copy{animation:s7c 1.4s .5s cubic-bezier(.4,0,.3,1) both}
+.s7.play .card{animation:s7k .4s 1.8s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:center}
+.s7.play .lit{animation:s7l .4s 2.1s both}
+.s7.play .smoke{animation:s7s 1.1s 2.2s ease-out both}
+.s7.play .aside{animation:s7f .4s both}
+.s7.play .wins{animation:s7u .5s 2.4s both}
+@keyframes s7c{25%{transform:translate(-20px,-46px)}80%{transform:translate(-330px,-34px)}to{transform:translate(-346px,6px) scale(.5);opacity:0}}
+@keyframes s7k{from{transform:none}to{transform:scale(1.3)}}
+@keyframes s7l{from{opacity:0}}
+@keyframes s7s{from{opacity:0;transform:translateY(24px)}}
+@keyframes s7f{to{opacity:.12}}
+@keyframes s7u{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<circle class="fill lit" cx="148" cy="258" r="134" fill="#fff0b5"/>
+<g data-part="two-answers">
+  <path class="fill" d="M68 344 V214 H228 V344Z" fill="#c9f0da"/><path class="fill" d="M50 216 L148 132 L246 216Z" fill="#7fd3a4"/><path class="fill" d="M414 344 V214 H574 V344Z" fill="#f3e2dc"/><path class="fill" d="M396 216 L494 132 L592 216Z" fill="#ffb9a8"/>
+  <path class="r" d="M68 344 V216 M228 344 V216 M50 216 L148 132 L246 216Z M40 346 Q148 341 256 346 M176 344 V298 Q192 288 208 298 V344 M194 158 V130 h20 v44"/><path class="d" d="M414 344 V216 M574 344 V216 M396 216 L494 132 L592 216Z M386 346 Q494 341 602 346 M522 344 V298 Q538 288 554 298 V344"/>
+  <path class="fill lit" d="M176 344 V298 Q192 288 208 298 V344Z M136 176 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" fill="#ffd84a"/><circle class="r" cx="148" cy="177" r="12"/>
+  <g class="card"><path class="fill" d="M80 236 h86 v40 h-86z" fill="#fff"/><path class="r" d="M80 236 h86 v40 h-86z"/><text class="r small" x="123" y="263">Kochi</text></g>
+  <g class="copy"><path class="fill" d="M428 236 h86 v40 h-86z" fill="#fff"/><path class="d" d="M428 236 h86 v40 h-86z"/><text class="d small" x="471" y="263">Pune?</text></g>
+  <text class="r small" x="148" y="376">customers</text><text class="d small" x="494" y="376">orders</text>
+</g>
+<g data-part="joins"><path class="a" d="M262 326 H378 M276 316 L260 326 L276 337"/><text class="a small" x="320" y="312">customer 42</text></g>
+<g data-part="three-tests" class="aside"><path class="fill" d="M236 24 H404 V122 H236Z" fill="#cfe0ff"/><path class="a" d="M236 24 Q320 20 404 24 L405 122 Q320 126 237 122Z M250 46 l6 7 11 -14 M250 74 l6 7 11 -14 M250 102 l6 7 11 -14"/><text class="a small" x="330" y="54">the key</text><text class="a small" x="334" y="82">whole key</text><text class="a small" x="333" y="110">only key</text></g>
+<g data-part="copies" class="aside"><path class="fill" d="M290 176 h42 v52 h-42z M306 190 h42 v52 h-42z" fill="#fff3b0"/><path class="k" d="M306 228 H290 V176 H332 V190 M306 190 h42 v52 h-42z M314 204 h26 M314 216 h18"/><text class="k small" x="320" y="268">on purpose</text></g>
+<g data-part="counts" class="aside"><path class="fill" d="M44 92 Q54 84 54 66 Q56 42 76 42 Q96 42 98 66 Q98 84 108 92Z" fill="#fff3b0"/><circle class="fill" cx="104" cy="46" r="15" fill="#ff8f7d"/><path class="k" d="M44 92 Q54 84 54 66 Q56 42 76 42 Q96 42 98 66 Q98 84 108 92Z M76 42 V34 M68 98 q8 8 16 0"/><circle class="d" cx="104" cy="46" r="15"/><text class="k small" x="104" y="53">3</text></g>
+<g data-part="split" class="aside"><path class="fill" d="M268 342 h46 v34 h-46z M330 342 h46 v34 h-46z" fill="#cfe0ff"/><path class="a" d="M268 342 h46 v34 h-46z M330 342 h46 v34 h-46z M268 353 h46 M330 353 h46 M322 334 v50" /></g>
+<g data-part="services" class="aside"><path class="fill" d="M512 60 h62 v40 h-62z" fill="#d7c9f5"/><path class="v" d="M512 60 h62 v40 h-62z M512 60 L543 84 L574 60 M500 70 h-20 M500 82 h-30 M500 94 h-20"/><text class="v small" x="536" y="46">news, a bit late</text></g>
+<g data-part="choose" class="wins"><g class="smoke"><path class="k" d="M204 120 q-12 -14 2 -26 q14 -12 2 -28 q-8 -12 4 -24"/></g><text class="k" x="320" y="412">one fact, one home</text></g>
+</svg>

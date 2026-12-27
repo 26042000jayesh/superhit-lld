@@ -1,0 +1,71 @@
+<svg viewBox="0 0 880 372" role="img" aria-label="50 families and one wedding hall. Without the rule, 28 of them get in. With it, only one does.">
+<style>
+.sw6 .p circle,.sw6 .p path{fill:#fff;stroke:#7d879f;stroke-width:3;stroke-linejoin:round;transition:fill .3s,stroke .3s}
+.sw6 .p{transition:transform .75s cubic-bezier(.4,0,.2,1);transition-delay:var(--t,0ms)}
+.sw6[data-on="0"] .go{transform:translate(var(--x),var(--y))}
+.sw6[data-on="0"] .go circle,.sw6[data-on="0"] .go path{fill:#ffc4bb;stroke:#c92c23}
+.sw6[data-on="1"] .win{transform:translate(var(--wx),var(--wy));transition-delay:.1s}
+.sw6[data-on="1"] .win circle,.sw6[data-on="1"] .win path{fill:#8fdcb1;stroke:#11794a}
+.sw6[data-on="1"] .p:not(.win){opacity:.5;animation:sw6no .5s calc(.6s + var(--t,300ms)*.4) both}
+@keyframes sw6no{30%{transform:translateX(16px)}}
+.sw6 .hall{fill:none;stroke:#1b2a55;stroke-width:4.2;stroke-linejoin:round;stroke-linecap:round}.sw6 .wash{fill:#fff;stroke:none;transition:fill .4s .5s}
+.sw6[data-on="0"] .wash{fill:#ffe3de}.sw6[data-on="1"] .wash{fill:#dff5e8}
+.sw6 .tor{stroke:#f08c00}
+.sw6 .no,.sw6 .yes{opacity:0;transition:opacity .3s .1s}.sw6[data-on="0"] .no{opacity:1;transition-delay:1.4s}.sw6[data-on="1"] .yes{opacity:1;transition-delay:.8s}
+.sw6 text{font:27px Kalam,cursive;text-anchor:middle;fill:#1b2a55}
+</style>
+<path class="wash" d="M572 212 V122 H806 V212Z M552 124 Q564 84 624 80 Q650 34 689 26 Q728 34 754 80 Q814 84 826 124Z"/>
+<path class="hall" d="M572 212 V124 M806 212 V124 M552 124 Q564 84 624 80 Q650 34 689 26 Q728 34 754 80 Q814 84 826 124 Q689 116 552 124Z M668 212 V172 Q689 148 710 172 V212 M560 213 H818"/>
+<path class="hall tor" d="M580 128 Q607 154 634 127 Q662 154 689 126 Q716 154 744 127 Q771 154 798 128"/>
+<g class="p" style=""><circle cx="120" cy="52" r="8"/><path d="M108 78 Q120 58 132 78Z"/></g>
+<g class="p" style=""><circle cx="231" cy="52" r="8"/><path d="M219 78 Q231 58 243 78Z"/></g>
+<g class="p" style=""><circle cx="268" cy="52" r="8"/><path d="M256 78 Q268 58 280 78Z"/></g>
+<g class="p" style=""><circle cx="379" cy="52" r="8"/><path d="M367 78 Q379 58 391 78Z"/></g>
+<g class="p" style=""><circle cx="120" cy="98" r="8"/><path d="M108 124 Q120 104 132 124Z"/></g>
+<g class="p" style=""><circle cx="194" cy="98" r="8"/><path d="M182 124 Q194 104 206 124Z"/></g>
+<g class="p" style=""><circle cx="379" cy="98" r="8"/><path d="M367 124 Q379 104 391 124Z"/></g>
+<g class="p" style=""><circle cx="83" cy="98" r="8"/><path d="M71 124 Q83 104 95 124Z"/></g>
+<g class="p go" style="--x:385px;--y:184px;--t:28ms;"><circle cx="194" cy="52" r="8"/><path d="M182 78 Q194 58 206 78Z"/></g>
+<g class="p go" style="--x:439px;--y:217px;--t:448ms;"><circle cx="305" cy="52" r="8"/><path d="M293 78 Q305 58 317 78Z"/></g>
+<g class="p go" style="--x:454px;--y:184px;--t:224ms;"><circle cx="342" cy="52" r="8"/><path d="M330 78 Q342 58 354 78Z"/></g>
+<g class="p go" style="--x:584px;--y:250px;--t:616ms;"><circle cx="46" cy="52" r="8"/><path d="M34 78 Q46 58 58 78Z"/></g>
+<g class="p go" style="--x:670px;--y:184px;--t:252ms;"><circle cx="157" cy="52" r="8"/><path d="M145 78 Q157 58 169 78Z"/></g>
+<g class="p go" style="--x:754px;--y:217px;--t:532ms;"><circle cx="83" cy="52" r="8"/><path d="M71 78 Q83 58 95 78Z"/></g>
+<g class="p" style=""><circle cx="231" cy="144" r="8"/><path d="M219 170 Q231 150 243 170Z"/></g>
+<g class="p" style=""><circle cx="342" cy="144" r="8"/><path d="M330 170 Q342 150 354 170Z"/></g>
+<g class="p" style=""><circle cx="379" cy="144" r="8"/><path d="M367 170 Q379 150 391 170Z"/></g>
+<g class="p" style=""><circle cx="46" cy="144" r="8"/><path d="M34 170 Q46 150 58 170Z"/></g>
+<g class="p go win" style="--x:206px;--y:138px;--t:0ms;--wx:347px;--wy:128px;"><circle cx="342" cy="98" r="8"/><path d="M330 124 Q342 104 354 124Z"/></g>
+<g class="p go" style="--x:305px;--y:138px;--t:56ms;"><circle cx="305" cy="98" r="8"/><path d="M293 124 Q305 104 317 124Z"/></g>
+<g class="p go" style="--x:331px;--y:204px;--t:588ms;"><circle cx="268" cy="98" r="8"/><path d="M256 124 Q268 104 280 124Z"/></g>
+<g class="p go" style="--x:410px;--y:138px;--t:84ms;"><circle cx="231" cy="98" r="8"/><path d="M219 124 Q231 104 243 124Z"/></g>
+<g class="p go" style="--x:432px;--y:171px;--t:308ms;"><circle cx="157" cy="98" r="8"/><path d="M145 124 Q157 104 169 124Z"/></g>
+<g class="p go" style="--x:719px;--y:138px;--t:196ms;"><circle cx="46" cy="98" r="8"/><path d="M34 124 Q46 104 58 124Z"/></g>
+<g class="p" style=""><circle cx="120" cy="190" r="8"/><path d="M108 216 Q120 196 132 216Z"/></g>
+<g class="p" style=""><circle cx="231" cy="190" r="8"/><path d="M219 216 Q231 196 243 216Z"/></g>
+<g class="p" style=""><circle cx="305" cy="190" r="8"/><path d="M293 216 Q305 196 317 216Z"/></g>
+<g class="p" style=""><circle cx="379" cy="190" r="8"/><path d="M367 216 Q379 196 391 216Z"/></g>
+<g class="p" style=""><circle cx="46" cy="190" r="8"/><path d="M34 216 Q46 196 58 216Z"/></g>
+<g class="p go" style="--x:393px;--y:158px;--t:644ms;"><circle cx="268" cy="144" r="8"/><path d="M256 170 Q268 150 280 170Z"/></g>
+<g class="p go" style="--x:426px;--y:125px;--t:336ms;"><circle cx="194" cy="144" r="8"/><path d="M182 170 Q194 150 206 170Z"/></g>
+<g class="p go" style="--x:501px;--y:125px;--t:504ms;"><circle cx="305" cy="144" r="8"/><path d="M293 170 Q305 150 317 170Z"/></g>
+<g class="p go" style="--x:568px;--y:125px;--t:364ms;"><circle cx="83" cy="144" r="8"/><path d="M71 170 Q83 150 95 170Z"/></g>
+<g class="p go" style="--x:593px;--y:125px;--t:420ms;"><circle cx="120" cy="144" r="8"/><path d="M108 170 Q120 150 132 170Z"/></g>
+<g class="p go" style="--x:628px;--y:158px;--t:756ms;"><circle cx="157" cy="144" r="8"/><path d="M145 170 Q157 150 169 170Z"/></g>
+<g class="p" style=""><circle cx="120" cy="236" r="8"/><path d="M108 262 Q120 242 132 262Z"/></g>
+<g class="p" style=""><circle cx="231" cy="236" r="8"/><path d="M219 262 Q231 242 243 262Z"/></g>
+<g class="p" style=""><circle cx="268" cy="236" r="8"/><path d="M256 262 Q268 242 280 262Z"/></g>
+<g class="p" style=""><circle cx="379" cy="236" r="8"/><path d="M367 262 Q379 242 391 262Z"/></g>
+<g class="p" style=""><circle cx="46" cy="236" r="8"/><path d="M34 262 Q46 242 58 262Z"/></g>
+<g class="p go" style="--x:330px;--y:46px;--t:112ms;"><circle cx="342" cy="190" r="8"/><path d="M330 216 Q342 196 354 216Z"/></g>
+<g class="p go" style="--x:364px;--y:79px;--t:280ms;"><circle cx="194" cy="190" r="8"/><path d="M182 216 Q194 196 206 216Z"/></g>
+<g class="p go" style="--x:455px;--y:112px;--t:700ms;"><circle cx="268" cy="190" r="8"/><path d="M256 216 Q268 196 280 216Z"/></g>
+<g class="p go" style="--x:535px;--y:112px;--t:672ms;"><circle cx="157" cy="190" r="8"/><path d="M145 216 Q157 196 169 216Z"/></g>
+<g class="p go" style="--x:620px;--y:46px;--t:140ms;"><circle cx="83" cy="190" r="8"/><path d="M71 216 Q83 196 95 216Z"/></g>
+<g class="p go" style="--x:412px;--y:66px;--t:728ms;"><circle cx="342" cy="236" r="8"/><path d="M330 262 Q342 242 354 262Z"/></g>
+<g class="p go" style="--x:429px;--y:0px;--t:168ms;"><circle cx="305" cy="236" r="8"/><path d="M293 262 Q305 242 317 262Z"/></g>
+<g class="p go" style="--x:485px;--y:66px;--t:560ms;"><circle cx="83" cy="236" r="8"/><path d="M71 262 Q83 242 95 262Z"/></g>
+<g class="p go" style="--x:525px;--y:33px;--t:392ms;"><circle cx="157" cy="236" r="8"/><path d="M145 262 Q157 242 169 262Z"/></g>
+<g class="p go" style="--x:581px;--y:33px;--t:476ms;"><circle cx="194" cy="236" r="8"/><path d="M182 262 Q194 242 206 262Z"/></g>
+<text x="689" y="362" class="no" style="fill:#c92c23">all of them for 5 December</text><text x="689" y="300" class="yes" style="fill:#11794a">booked</text>
+</svg>

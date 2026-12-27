@@ -1,0 +1,32 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="A tree with three levels: customer, status and date. A ball drops from level to level and lands on the right card, without looking at the others.">
+<style>
+.s6.play .ball{animation:s6b 2s .4s cubic-bezier(.5,0,.5,1) both}
+.s6.play .hit{transform-box:fill-box;transform-origin:50% 100%;animation:s6h .5s 2.3s cubic-bezier(.3,1.8,.5,1) both}
+.s6.play .way{stroke-width:7;animation:s6y .3s both}
+.s6.play .y1{animation-delay:.9s}.s6.play .y2{animation-delay:1.5s}.s6.play .y3{animation-delay:2.1s}
+.s6.play .aside{animation:s6f .4s both}
+.s6.play .wins{animation:s6u .5s 2.6s both}
+@keyframes s6b{0%{transform:translate(-68px,-292px)}12%{transform:translate(-68px,-262px)}30%{transform:translate(38px,-190px)}42%{transform:translate(38px,-180px)}60%{transform:translate(-4px,-108px)}70%{transform:translate(-4px,-98px)}to{transform:none}}
+@keyframes s6h{from{transform:none}to{transform:scale(1.35) translateY(-4px)}}
+@keyframes s6y{from{opacity:0}to{opacity:1}}
+@keyframes s6f{to{opacity:.12}}
+@keyframes s6u{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.s6 .way{opacity:0}
+</style>
+<g data-part="the-tree">
+  <path class="k" d="M320 78 L214 146 M320 78 L426 146 M214 166 L160 232 M214 166 L262 232 M426 166 L384 232 M426 166 L486 232 M160 252 L134 316 M160 252 L186 316 M262 252 L238 316 M262 252 L288 316 M384 252 L340 316 M384 252 L388 316 M486 252 L456 316 M486 252 L512 316"/>
+  <path class="r way y1" d="M320 78 L426 146"/><path class="r way y2" d="M426 166 L384 232"/><path class="r way y3" d="M384 252 L388 316"/>
+  <path class="fill" d="M302 40 h36 v36 h-36z M196 142 h36 v26 h-36z M408 142 h36 v26 h-36z M144 230 h32 v24 h-32z M246 230 h32 v24 h-32z M368 230 h32 v24 h-32z M470 230 h32 v24 h-32z" fill="#cfe0ff"/>
+  <circle class="k" cx="320" cy="58" r="21"/><circle class="k" cx="214" cy="155" r="17"/><circle class="k" cx="426" cy="155" r="17"/><circle class="k" cx="160" cy="242" r="14"/><circle class="k" cx="262" cy="242" r="14"/><circle class="k" cx="384" cy="242" r="14"/><circle class="k" cx="486" cy="242" r="14"/>
+</g>
+<g data-part="from-the-query"><text class="a small" x="566" y="66">1. customer</text><text class="a small" x="566" y="162">2. status</text><text class="a small" x="566" y="250">3. date</text><path class="a" d="M352 60 H500 M456 156 H516 M512 243 H524"/></g>
+<g data-part="choose">
+  <path class="r" d="M122 318 h24 v32 h-24z M174 318 h24 v32 h-24z M226 318 h24 v32 h-24z M276 318 h24 v32 h-24z M328 318 h24 v32 h-24z M444 318 h24 v32 h-24z M500 318 h24 v32 h-24z"/>
+  <g class="hit"><path class="fill" d="M374 316 h28 v36 h-28z" fill="#ffe45c"/><path class="d" d="M374 316 h28 v36 h-28z M380 326 h16 M380 336 h10"/></g>
+  <circle class="fill ball" cx="388" cy="350" r="13" fill="#ff5a45"/>
+  <text class="d wins" x="388" y="394">found it</text>
+</g>
+<g data-part="the-start"><path class="fill" d="M24 36 L74 44 L126 34 V116 L74 126 L24 118Z" fill="#fff3b0"/><path class="k" d="M24 36 Q50 34 74 44 Q100 32 126 34 V116 Q100 114 74 126 Q50 116 24 118Z M74 44 V126 M36 56 h26 M36 70 h20 M86 56 h28 M86 70 h20 M126 48 h9 v14 h-9 M126 68 h9 v14 h-9 M126 88 h9 v14 h-9"/><text class="k small" x="76" y="152">A to Z</text></g>
+<g data-part="hidden" class="aside"><path class="fill" d="M26 226 Q66 214 108 226 V286 Q92 276 80 286 Q68 276 56 286 Q42 276 26 286Z" fill="#d7c9f5"/><path class="v" d="M26 226 Q66 214 108 226 V286 Q92 276 80 286 Q68 276 56 286 Q42 276 26 286Z"/><text class="v small" x="67" y="256">DATE( )</text></g>
+<g data-part="the-price" class="aside"><path class="fill" d="M34 366 L112 340 L118 356 L40 382 L22 384Z" fill="#ffb9a8"/><path class="d" d="M34 366 L112 340 L118 356 L40 382 L22 384Z M100 344 l6 16"/><text class="d small" x="92" y="412">slower writes</text></g>
+</svg>

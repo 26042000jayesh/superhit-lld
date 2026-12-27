@@ -1,0 +1,20 @@
+One small machine with 2 CPUs for MySQL and Node together, 32 requests at a time, each commit saved to disk: 1
+P1: bookings for one session 1212 a second
+P2: joins to one batch 839 a second | spread over 200 batches 2937 a second
+P3: moves, each on its own order 3398 a second
+P4: sales of one product 7292 a second
+P5: sales of one item, few moves so far 667 a second
+P5: one item that already has 1 lakh moves 78 a second
+P5: the same item, with a running total on its row 1109 a second
+P6: different dates 9598 a second | one taken date, refused 4263 a second
+P7: tries for one held slot 6470 a second
+P8: read and save one row, 32 people with no thinking time 4559 a second | that worked: 147 a second, 3%
+P9: payments, with a gateway that answers at once 3195 a second
+P10: orders saved with their message 5551 a second
+P10: 1 workers, 20 ms for each message: 50 sent a second
+P10: 4 workers, 20 ms for each message: 200 sent a second
+P10: 16 workers, 20 ms for each message: 800 sent a second
+P10: over 1 lakh sent rows, 400 waiting, ORDER BY next_try, id: one worker locks 10 | 4 workers in 1.5 s sent 320
+P10: over 1 lakh sent rows, 400 waiting, ORDER BY id: one worker locks 400 | 4 workers in 1.5 s sent 130
+P11: pages, after 5,000 flats 807 a second | -> Limit: 21 row(s)  (cost=10001 rows=21) (actual time=1.12..1.12 rows=21 loops=1)
+P12: reviews of one shop 809 a second | spread over 200 shops, new and old 2412 a second | reads of the copy 24606 a second

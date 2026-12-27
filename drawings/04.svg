@@ -1,0 +1,28 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="An account book with a bookmark on one row. Two new rows arrive at the top, everything moves down, and the bookmark stays with its row.">
+<style>
+.s4.play .rows{animation:s4d .9s 1s cubic-bezier(.3,1.4,.5,1) both}
+.s4.play .n1{animation:s4n .7s .9s cubic-bezier(.3,1.2,.5,1) both}
+.s4.play .n2{animation:s4n .7s .5s cubic-bezier(.3,1.2,.5,1) both}
+.s4.play .ribbon{transform-origin:446px 275px;animation:s4d .9s 1.25s cubic-bezier(.3,1.6,.5,1) both,s4w .3s 2.2s 4 alternate ease-in-out}
+.s4.play .aside{animation:s4f .4s both}
+.s4.play .glow{animation:s4g .5s 2s both}
+.s4.play .wins{animation:s4u .5s 2.3s both}
+@keyframes s4d{from{transform:translateY(-84px)}}
+@keyframes s4n{from{transform:translateY(-130px) rotate(-4deg);opacity:0}}
+@keyframes s4w{to{transform:rotate(3deg)}}
+@keyframes s4f{to{opacity:.12}}
+@keyframes s4g{from{opacity:0}}
+@keyframes s4u{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<path class="fill" d="M176 40 H448 V372 H176Z" fill="#fffdf3"/>
+<g data-part="the-repeat">
+  <path class="k" d="M176 40 Q312 34 448 40 L450 372 Q312 378 177 372Z M202 40 V373"/>
+  <g class="n1"><path class="fill" d="M214 104 H434 V134 H214Z" fill="#ffc9b8"/><path class="d" d="M214 104 H434 V134 H214Z"/><text class="d small" x="324" y="126">new order</text></g>
+  <g class="n2"><path class="fill" d="M214 62 H434 V92 H214Z" fill="#ffc9b8"/><path class="d" d="M214 62 H434 V92 H214Z"/><text class="d small" x="324" y="84">new order</text></g>
+  <g class="rows"><path class="k" d="M220 164 H428 M220 178 H350 M220 206 H428 M220 220 H380 M220 248 H428 M220 262 H340"/><path class="fill glow" d="M214 276 H434 V308 H214Z" fill="#ffe45c"/><path class="k" d="M220 288 H428 M220 302 H372 M220 332 H428 M220 346 H330"/></g>
+</g>
+<g data-part="cursor" class="ribbon"><path class="fill" d="M434 278 H568 L550 293 L568 308 H434Z" fill="#ff8f7d"/><path class="d" d="M434 278 H568 L550 293 L568 308 H434Z"/><text class="d small" x="494" y="300" style="fill:#7a120c">I'm here</text></g>
+<g data-part="offset" class="aside"><path class="a" d="M162 74 q-34 14 0 32 q-34 14 0 32 q-34 14 0 32 q-34 14 0 32 q-34 14 0 32 M150 226 l13 9 -10 12"/><text class="a small" x="82" y="150">skip 10,</text><text class="a small" x="82" y="176">one by one</text></g>
+<g data-part="ties" class="aside"><circle class="fill" cx="504" cy="126" r="32" fill="#c9f0da"/><circle class="fill" cx="570" cy="126" r="32" fill="#c9f0da"/><circle class="r" cx="504" cy="126" r="32"/><circle class="r" cx="570" cy="126" r="32"/><path class="r" d="M504 126 V104 M504 126 L518 134 M570 126 V104 M570 126 L584 134"/><text class="r small" x="537" y="188">same second</text></g>
+<g data-part="choose" class="wins"><text class="v" x="320" y="414">it stays with its row</text></g>
+</svg>

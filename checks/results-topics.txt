@@ -1,0 +1,121 @@
+MySQL 8.0.46-0ubuntu0.24.04.6 REPEATABLE-READ
+api
+  the app gives up after 0.5 s, no request id: it saw "timed out", saved anyway: 1, sends again: (201, {'booking': 2}), bookings now 2
+  the app gives up after 0.5 s, with a request id: it saw "timed out", saved anyway: 1, sends again: (200, {'booking': 3}), bookings now 1
+relationships
+  bill before the price change: 190
+  the same old bill after it: from the menu 230 | from the copied price 190
+  an item for an order that does not exist: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`lld`.`order_items`, CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`))')
+  deleting a dish that old orders use: 1451
+  200,000 orders, which have dish 7? comma list 34.0 ms | table in the middle 0.3 ms
+pages
+  2 new orders between page 1 and 2: rows seen twice with offset 2 | with a cursor 0
+  2 orders deleted between page 1 and 2: rows never shown with offset 2
+  after 0 rows: offset 1.8 ms | cursor as a pair 1.9 ms | cursor with OR 3.0 ms | cursor with created_at<= added 1.6 ms
+  after 1000 rows: offset 1.9 ms | cursor as a pair 1.9 ms | cursor with OR 2.8 ms | cursor with created_at<= added 1.7 ms
+  after 10000 rows: offset 3.3 ms | cursor as a pair 3.7 ms | cursor with OR 2.9 ms | cursor with created_at<= added 1.6 ms
+  after 100000 rows: offset 17.7 ms | cursor as a pair 20.2 ms | cursor with OR 3.0 ms | cursor with created_at<= added 1.7 ms
+  40 rows, up to 4 in one second, cursor on time alone: shown 33
+  counting all pages of 200,000: 20.1 ms
+keys
+  300000 rows, BIGINT auto-increment: 3.6 s to insert, 44 MB
+  300000 rows, random UUID, 16 bytes: 7.0 s to insert, 69 MB
+  300000 rows, random UUID as text: 7.1 s to insert, 102 MB
+  email as the key, no foreign key, email changes: orders still found 0 of 5
+  no foreign key: 100,000 inserts 0.5 s | an insert while someone is changing the parent row: goes through
+  with foreign key: 100,000 inserts 0.6 s | an insert while someone is changing the parent row: waits (1205 after 1 s)
+  deleted member signs up again, UNIQUE(email): (1062, "Duplicate entry 'asha@mail.in' for key 'members.email'")
+  UNIQUE(email, active): second active one: 1062 | after the first is marked deleted (active = NULL): accepted | and a third time: accepted
+  ₹0.10 added 100,000 times: FLOAT 10000.000149011612 | DECIMAL 10000.00 | paise 10000
+  dates as text, sorted: ['10/1/2026', '2/12/2025', '9/1/2026']
+  saved at 09:00 in India, read by a server on UTC: TIMESTAMP 2026-12-26 03:30:00 | DATETIME 2026-12-26 09:00:00
+indexes
+  500,000 orders, no index: 143.9 ms type=ALL key=None rows=497154 Using where; Using filesort
+  one index per column: 1.3 ms type=ref key=a rows=247 Using where; Using filesort
+  (customer_id, status, created_at): 0.7 ms type=ref key=right_one rows=153 Backward index scan
+  same index, where customer_id=42: type=ref key=right_one rows=247 
+  same index, where status='delivered': type=ALL key=None rows=497154 Using where
+  same index, where customer_id=42 and created_at>'2026-06-01': type=ref key=right_one rows=247 Using index condition
+  same index, first column missing: 7.5 ms type=ALL key=None rows=497154 Using where
+  a function on the column: type=ref key=right_one rows=247 Using index condition
+  (customer_id, created_at, status): 0.7 ms type=ref key=wrong_order rows=247 Using where; Backward index scan
+  a customer with 100,000 orders, one per column: newest 20 cancelled 3.6 ms rows read 865 | all cancelled since June 89.7 ms rows read 62401
+  a customer with 100,000 orders, (customer_id, created_at, status): newest 20 cancelled 0.9 ms rows read 186 | all cancelled since June 26.1 ms rows read 9122
+  a customer with 100,000 orders, (customer_id, status, created_at): newest 20 cancelled 0.8 ms rows read 20 | all cancelled since June 18.6 ms rows read 9122
+  index on created_at, where date(created_at)='2026-03-01': 127.7 ms type=ALL key=None rows=497000 Using where
+  index on created_at, where created_at>='2026-03-01' and created_at<'2026-03-02': 6.6 ms type=range key=d rows=818 Using index condition
+  100,000 inserts with 0 extra indexes: 1.0 s
+  100,000 inserts with 1 extra indexes: 1.2 s
+  100,000 inserts with 5 extra indexes: 2.3 s
+copies
+  latest 20 orders with the name: join 0.2 ms | no join 0.2 ms
+  orders from Pune: join 78.6 ms | copied city 18.6 ms
+  she moves from Pune to Kochi, only one table is updated: customers says Kochi | orders says ['Pune']
+json
+  300,000 products, find 20 rare matches. In JSON: 121.6 ms type=ALL key=None rows=298056 Using where | in a column: 4.3 ms type=ref key=color rows=51892 Using index
+  one page of 20 by color: JSON 14.0 ms | column 0.4 ms
+  misspelled field: accepted | a number where you expect text: accepted
+  50 people each save one setting, read, change, write back: settings kept [1, 1, 2]
+  50 people each save one setting, JSON_SET in the database: settings kept [50, 50, 50]
+stores
+  table built for "by customer": that question 0.2 ms | "by restaurant" 79.7 ms type=ALL key=None rows=512124 Using where
+  with a second copy built for it: 0.7 ms
+money
+  adding up 500,000 entries of one account: 69.6 ms | about 100 entries: 0.2 ms
+  50 deposits of ₹1, 10 stop halfway, balance and entry saved separately: {'ok': 40, 'stopped': 10} balance 50.0 entries say 40
+  50 deposits of ₹1, 10 stop halfway, balance and entry in one transaction: {'ok': 40, 'stopped': 10} balance 40.0 entries say 40
+  every transfer has two sides, so all entries add up to 0
+  lose one side, and the total shows it: -1200 | which transfer: ((2,),)
+  ₹1,000 in the account, 50 payments of ₹300 at once: {'paid': 3, 'refused': 47} left 100.0
+holds
+  50 people want berth 7, free: [{'got it': 1, 'taken': 49}, {'got it': 1, 'taken': 49}, {'got it': 1, 'taken': 49}]
+  50 people want berth 7, hold ran out a second ago, no job has run: [{'got it': 1, 'taken': 49}, {'got it': 1, 'taken': 49}, {'got it': 1, 'taken': 49}]
+  50 people want berth 7, held for another minute: [{'taken': 50}, {'taken': 50}, {'taken': 50}]
+  100 slots, 10 old holds of 2, three jobs free them, without looking at the status: free [140, 140, 140]
+  100 slots, 10 old holds of 2, three jobs free them, only if it is still held: free [100, 100, 100]
+  100 tiffin slots, 80 people hold 2 each: {'full': 30, 'held 2': 50} free 0
+tie
+  late payment after the job tidied up: asking only "is it still mine?" changes 0 rows, berth free | also accepting a free berth changes 1
+  late payment, next person and the tidying job at the same moment, 300 times: {'next person got it + payer refunded': 192, 'next person refused + payer got it': 108} | berth left empty 0
+tree
+  everything under Food: ['Food', 'Sweets', 'Laddu']
+counts
+  unread for someone with 100,000: count them 11.8 ms | stored number 0.1 ms | for someone with about 20: 0.2 ms
+  one alert, marked as read 5 times: number after subtracting each time -4 | only if it really changed 0
+writes
+  one row at a time, each saved to disk, 16 connections: rows a second [3845, 3956, 4190] | 210 bytes a row with its index, so 5 crore a day for a year is 3.8 TB
+several
+  IN on the second column: 0.6 ms type=range key=a rows=72 Using index condition; Using filesort
+  OR, with an index on one side: 118.4 ms type=ALL key=None rows=498336 Using where
+  OR, with an index on each side: 2.6 ms type=index_merge key=a,p rows=250 Using sort_union(a,p); Using where
+nomoney
+  charge ₹2,000 with ₹1 in the account: rows changed 0 - so "paid" may only be saved after looking at this number
+  a repeat while the first is working waits 1.0 s, then gets 1062 and can read the reply not enough money
+order
+  matches 9212 customer since June 74085
+   (customer_id,status,created_at) all columns | chosen: range z rows 17154 17.0 ms | with the index: 16.9 ms
+   (customer_id,status,created_at) count only | chosen: range z rows 17154 3.4 ms | with the index: 3.4 ms
+   (customer_id,created_at,status) all columns | chosen: range z rows 142972 27.5 ms | with the index: 26.0 ms
+   (customer_id,created_at,status) count only | chosen: range z rows 142972 13.5 ms | with the index: 13.7 ms
+  matches 9145 customer since June 73919
+   (customer_id,status,created_at) all columns | chosen: range z rows 17532 19.0 ms | with the index: 19.8 ms
+   (customer_id,status,created_at) count only | chosen: range z rows 17532 3.6 ms | with the index: 3.3 ms
+   (customer_id,created_at,status) all columns | chosen: ALL None rows 497071 129.6 ms | with the index: 27.1 ms
+   (customer_id,created_at,status) count only | chosen: range z rows 152490 13.8 ms | with the index: 13.8 ms
+  matches 9332 customer since June 73745
+   (customer_id,status,created_at) all columns | chosen: range z rows 17538 16.6 ms | with the index: 15.7 ms
+   (customer_id,status,created_at) count only | chosen: range z rows 17538 3.4 ms | with the index: 3.4 ms
+   (customer_id,created_at,status) all columns | chosen: ALL None rows 497071 124.7 ms | with the index: 25.0 ms
+   (customer_id,created_at,status) count only | chosen: range z rows 148382 13.9 ms | with the index: 13.6 ms
+odd
+  where status='placed', only the three-column index: type=ALL key=None rows=496958 Using where
+  phone is text, compared with a number: type=ALL key=None rows=496958 Using where | with text: type=ref key=p rows=1 
+  'delivered' is most rows. MySQL chooses: type=ref key=s rows=248479  95.5 ms | made to use the index on status: 283.6 ms
+  like '%home': type=ALL key=None rows=496958 Using where | 0.1+0.2 in a double: 0.30000000000000004
+retries
+  one payment, sent 5 times at once and once later, one try stops halfway, work, then key: charged [5, 5, 5] times
+  one payment, sent 5 times at once and once later, one try stops halfway, key, then work: charged [1, 1, 1] times
+  one payment, sent 5 times at once and once later, one try stops halfway, key, then work (the first one in is the one that stops): charged [0, 0, 0] times
+  one payment, sent 5 times at once and once later, one try stops halfway, both in one transaction: charged [1, 1, 1] times
+  100 orders, about 20 stops, kitchen told directly: it heard about 82, and got 82 messages
+  100 orders, about 20 stops, kitchen through an outbox: it heard about 100, and got 116 messages

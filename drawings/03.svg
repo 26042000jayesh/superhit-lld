@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="Two people ask at one ticket window. Both get a stamped slip: one says 201 booked, the other says 409 taken.">
+<style>
+.s3.play .out1{animation:s3l .7s .3s cubic-bezier(.3,1.3,.5,1) both}
+.s3.play .out2{animation:s3r .7s .6s cubic-bezier(.3,1.3,.5,1) both}
+.s3.play .st1,.s3.play .st2{transform-box:fill-box;transform-origin:center;animation:s3s .32s 1.3s cubic-bezier(.6,0,.9,.6) both}
+.s3.play .st2{animation-delay:1.9s}
+.s3.play .win{animation:s3j .1s 1.6s 3 alternate,s3j .1s 2.2s 3 alternate}
+.s3.play .clerk{transform-box:fill-box;transform-origin:50% 100%;animation:s3n .3s 2.5s 4 alternate both}
+.s3.play .aside{animation:s3f .4s both}
+.s3.play .wins{animation:s3u .5s 2.4s both}
+@keyframes s3l{from{transform:translate(190px,-70px) scale(.3);opacity:0}}
+@keyframes s3r{from{transform:translate(-190px,-70px) scale(.3);opacity:0}}
+@keyframes s3s{from{transform:scale(3.4) rotate(14deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes s3j{to{transform:translateY(5px)}}
+@keyframes s3n{to{transform:rotate(6deg)}}
+@keyframes s3f{to{opacity:.15}}
+@keyframes s3u{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<g data-part="the-loser" class="win">
+  <path class="fill" d="M206 92 H434 V262 H206Z" fill="#cfe0ff"/><path class="fill" d="M194 40 H446 V88 H194Z" fill="#ffe45c"/><path class="fill" d="M184 262 H456 V288 H184Z" fill="#d79a68"/>
+  <g class="clerk"><path class="fill" d="M262 262 Q264 200 320 198 Q376 200 378 262Z" fill="#7fa4ff"/><circle class="fill" cx="320" cy="164" r="28" fill="#c98a5a"/><path class="a" d="M262 260 Q264 200 320 198 Q376 200 378 260 M306 200 L320 220 L334 200"/><circle class="a" cx="320" cy="164" r="28"/><path class="a" d="M291 158 Q294 130 320 132 Q346 130 349 158 Q320 146 291 158 M309 164 v3 M331 164 v3 M308 178 q12 9 24 0 M304 170 q16 7 32 0"/></g>
+  <path class="k" d="M206 262 V92 M434 262 V92 M194 40 Q320 35 446 40 L447 88 Q320 92 194 88Z M184 262 Q320 257 456 262 L455 288 Q320 292 185 288Z"/><text class="k" x="320" y="73">Tickets</text>
+</g>
+<g data-part="things"><path class="fill" d="M272 302 H368 V348 H272Z" fill="#fff3b0"/><path class="k" d="M272 302 H368 Q360 312 368 318 Q360 326 368 334 L368 348 H272 Q280 338 272 332 Q280 324 272 316Z"/><text class="k small" x="320" y="332">seat 7</text></g>
+<g data-part="codes" class="out1"><path class="fill" d="M34 178 L168 170 L174 300 L40 306Z" fill="#e4f8ec"/><path class="r" d="M34 178 L168 170 L174 300 L40 306Z M56 284 L150 279"/><g class="st1"><path class="r" d="M50 200 L154 194 L157 262 L53 268Z"/><text class="r" x="103" y="226">201</text><text class="r small" x="104" y="252">booked</text></g></g>
+<g data-part="reasons" class="out2"><path class="fill" d="M472 170 L606 178 L600 306 L466 300Z" fill="#ffe3de"/><path class="d" d="M472 170 L606 178 L600 306 L466 300Z"/><g class="st2"><path class="d" d="M486 190 L590 196 L587 258 L483 252Z"/><text class="d" x="537" y="219">409</text><text class="d small" x="536" y="244">taken</text></g><text class="d small" x="533" y="286">try 6 or 11</text></g>
+<g data-part="timeouts" class="aside"><path class="fill" d="M508 112 Q490 110 494 92 Q498 76 514 80 Q522 60 544 66 Q562 60 570 78 Q592 78 588 96 Q586 112 568 112Z" fill="#d7c9f5"/><path class="v" d="M508 112 Q490 110 494 92 Q498 76 514 80 Q522 60 544 66 Q562 60 570 78 Q592 78 588 96 Q586 112 568 112Z M524 94 v1 M542 94 v1 M560 94 v1"/><text class="v small" x="541" y="140">no reply?</text></g>
+<g data-part="choose" class="wins"><text class="a" x="320" y="392">everyone gets an answer</text><path class="a" d="M206 406 Q320 399 436 405"/></g>
+</svg>

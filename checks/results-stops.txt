@@ -1,0 +1,8 @@
+P2 join | cut after each of 4 steps: something left behind 0 times | then {"code":201} [{"joined":1,"members":1}] | reply lost, asks again {"code":200} [{"joined":1,"members":1}]
+P3 ship | cut after each of 3 steps: something left behind 0 times | then {"code":200,"status":"shipped"} [{"status":"shipped","history":1}] | reply lost, asks again {"code":200,"status":"shipped"} [{"status":"shipped","history":1}]
+P5 sell the last 10 | cut after each of 4 steps: something left behind 0 times | then {"code":201,"stock":0} [{"bags":"0","moves":2}] | reply lost, asks again {"code":200} [{"bags":"0","moves":2}]
+P10 order | cut after each of 2 steps: something left behind 0 times | then 3 [{"orders":1,"messages":1}] | reply lost, asks again 4 [{"orders":2,"messages":2}]
+P12 review | cut after each of 6 steps: something left behind 0 times | then {"count":1,"average":4} [{"reviews":1,"n":"1","stars":"4"}] | reply lost, asks again {"count":1,"average":4} [{"reviews":1,"n":"1","stars":"4"}]
+P2: taps "Leave" ten times at once: joined went from 8 to 7
+P2: comes back: stays 2
+P12: a review deleted ten times at once [{"n":1,"stars":5}]

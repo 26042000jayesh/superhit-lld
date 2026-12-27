@@ -1,0 +1,119 @@
+MySQL 8.0.46-0ubuntu0.24.04.6 REPEATABLE-READ
+race
+  check, insert: 39 rows {'booked': 39, 'saw taken': 11}
+  check, insert: 50 rows {'booked': 50}
+  check, insert: 29 rows {'booked': 29, 'saw taken': 21}
+  same, inside a transaction: 15 rows {'booked': 15, 'saw taken': 35}
+  same, inside a transaction: 39 rows {'booked': 39, 'saw taken': 11}
+  same, inside a transaction: 26 rows {'booked': 26, 'saw taken': 24}
+  FOR UPDATE on a row that is not there yet: 1 rows {'1213': 49, 'booked': 1}
+  FOR UPDATE on a row that is not there yet: 1 rows {'1213': 49, 'booked': 1}
+  FOR UPDATE on a row that is not there yet: 1 rows {'1213': 49, 'booked': 1}
+  UNIQUE: 1 rows {'1062': 49, 'booked': 1}
+  UNIQUE: 1 rows {'1062': 7, 'booked': 1, 'saw taken': 42}
+  UNIQUE: 1 rows {'1062': 40, 'booked': 1, 'saw taken': 9}
+wait
+  winner left its transaction open 2 s: loser waited 2.0 s, then (1062, "Duplicate entry '1-7' for key 'booking_seats.show_id'")
+lock_timeout
+  FOR UPDATE held open, second buyer waited 50.0 s, then (1205, 'Lock wait timeout exceeded; try restarting transaction')
+stock
+  20 in stock, 50 buyers, read, subtract in code, write: left 16 {'sold': 50}
+  20 in stock, 50 buyers, read, subtract in code, write: left 18 {'sold': 50}
+  20 in stock, 50 buyers, read, subtract in code, write: left 19 {'sold': 50}
+  20 in stock, 50 buyers, conditional update: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, conditional update: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, conditional update: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, version check, no retry: left 15 {'conflict': 45, 'sold': 5}
+  20 in stock, 50 buyers, version check, no retry: left 16 {'conflict': 46, 'sold': 4}
+  20 in stock, 50 buyers, version check, no retry: left 14 {'conflict': 44, 'sold': 6}
+  20 in stock, 50 buyers, FOR UPDATE: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, FOR UPDATE: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, FOR UPDATE: left 0 {'sold': 20, 'sold out': 30}
+deadlock
+  3 of 4 seats, 2 buyers, 200 rounds, any order: {'1062': 48, '1213': 152, 'booked': 200} | half bookings 0 
+  3 of 4 seats, 2 buyers, 200 rounds, sorted: {'1062': 200, 'booked': 200} | half bookings 0 
+  3 of 4 seats, 2 buyers, 200 rounds, sorted, retry on 1213: {'booked': 200, 'seat taken': 200} | half bookings 0 
+  3 of 4 seats, 2 buyers, 200 rounds, sorted, lock the seats rows first: {'1062': 200, 'booked': 200} | half bookings 0 
+  3 of 10 seats, 50 buyers, 10 rounds, any order: {'1062': 115, '1213': 366, 'booked': 19} | half bookings 0 
+  3 of 10 seats, 50 buyers, 10 rounds, sorted: {'1062': 137, '1213': 344, 'booked': 19} | half bookings 0 
+  3 of 10 seats, 50 buyers, 10 rounds, sorted, retry on 1213: {'booked': 28, 'seat taken': 472} | half bookings 0 | most retries 5
+  3 of 10 seats, 50 buyers, 10 rounds, sorted, lock the seats rows first: {'1062': 474, 'booked': 26} | half bookings 0 
+hold
+  payment and expiry at the same moment, 200 bookings: {'confirmed + expire: too late': 184, 'expired + refund': 16}
+  confirmed without a seat: 0 | expired but still holding a seat: 0
+  same payment result delivered 20 times: {'confirmed': 1, 'repeat, ignored': 19}
+  second payment, other key, same booking: ['refund']
+  same key sent 20 times at once: {'1062': 19, 'charged': 1}
+states
+  CHECK lets 'delivered' go back to 'placed': 1 row changed
+  guarded: ... where status='placed': 0 rows changed
+  ship and cancel together: ['cancel won', 'ship lost']
+pages
+  after 0 rows: offset 1.63 ms, cursor 1.49 ms
+  after 1000 rows: offset 1.82 ms, cursor 1.51 ms
+  after 100000 rows: offset 17.44 ms, cursor 1.51 ms
+  40 rows, 4 per second: cursor on created_at finds 33 | on (created_at, id) finds 40
+keys
+  second burger, no onions: (1062, "Duplicate entry '1-5' for key 'order_items.PRIMARY'")
+  InnoDB index holding the rows: (('PRIMARY', 3),) (type 3 = clustered + unique)
+
+--- `stock` again, 26 Dec 2026 evening, with the transaction row added ---
+MySQL 8.0.46-0ubuntu0.24.04.6 REPEATABLE-READ
+stock
+  20 in stock, 50 buyers, read, subtract in code, write: left 17 {'sold': 50}
+  20 in stock, 50 buyers, read, subtract in code, write: left 17 {'sold': 50}
+  20 in stock, 50 buyers, read, subtract in code, write: left 17 {'sold': 50}
+  20 in stock, 50 buyers, same, inside a transaction: left 18 {'sold': 50}
+  20 in stock, 50 buyers, same, inside a transaction: left 18 {'sold': 50}
+  20 in stock, 50 buyers, same, inside a transaction: left 18 {'sold': 50}
+  20 in stock, 50 buyers, conditional update: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, conditional update: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, conditional update: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, version check, no retry: left 15 {'conflict': 45, 'sold': 5}
+  20 in stock, 50 buyers, version check, no retry: left 15 {'conflict': 45, 'sold': 5}
+  20 in stock, 50 buyers, version check, no retry: left 14 {'conflict': 44, 'sold': 6}
+  20 in stock, 50 buyers, FOR UPDATE: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, FOR UPDATE: left 0 {'sold': 20, 'sold out': 30}
+  20 in stock, 50 buyers, FOR UPDATE: left 0 {'sold': 20, 'sold out': 30}
+
+--- Added for the Concurrency lesson, 26 Dec 2026, night ---
+MySQL 8.0.46-0ubuntu0.24.04.6 REPEATABLE-READ
+limit
+  limit 1000, 20 orders of 300, no lock: owes 3300 {'accepted': 11, 'refused': 9}
+  limit 1000, 20 orders of 300, no lock: owes 5100 {'accepted': 17, 'refused': 3}
+  limit 1000, 20 orders of 300, no lock: owes 5700 {'accepted': 19, 'refused': 1}
+  limit 1000, 20 orders of 300, lock the customer row first: owes 900 {'accepted': 3, 'refused': 17}
+  limit 1000, 20 orders of 300, lock the customer row first: owes 900 {'accepted': 3, 'refused': 17}
+  limit 1000, 20 orders of 300, lock the customer row first: owes 900 {'accepted': 3, 'refused': 17}
+  limit 1000, 20 orders of 300, read something, then lock: owes 6000 {'accepted': 20}
+  limit 1000, 20 orders of 300, read something, then lock: owes 6000 {'accepted': 20}
+  limit 1000, 20 orders of 300, read something, then lock: owes 6000 {'accepted': 20}
+transfer
+  100 pairs of opposite transfers, each locks its own account first: {'1213': 100, 'done': 100} total 2000
+  100 pairs of opposite transfers, both lock the lower id first: {'done': 200} total 2000
+halfway
+  transfer dies halfway, in a transaction: ((1000,), (1000,))
+  the same without one: ((900,), (1000,))
+30 in stock, 10 customers x 5 tries: {'limit of 2': 30, 'sold': 20} left 10 most per customer 2
+30 in stock, 10 customers x 5 tries: {'limit of 2': 30, 'sold': 20} left 10 most per customer 2
+30 in stock, 10 customers x 5 tries: {'limit of 2': 30, 'sold': 20} left 10 most per customer 2
+15 in stock, 10 customers x 5 tries: {'limit of 2': 15, 'sold': 15, 'sold out': 20} left 0 most per customer 2
+15 in stock, 10 customers x 5 tries: {'limit of 2': 15, 'sold': 15, 'sold out': 20} left 0 most per customer 2
+15 in stock, 10 customers x 5 tries: {'limit of 2': 15, 'sold': 15, 'sold out': 20} left 0 most per customer 2
+
+--- services.py, 26 Dec 2026, night. Both databases were on one MySQL server ---
+MySQL 8.0.46-0ubuntu0.24.04.6 REPEATABLE-READ
+memory_lock
+  20 in stock, 50 buyers, 1 server(s), lock in memory: sold 20, left 0
+  20 in stock, 50 buyers, 1 server(s), lock in memory: sold 20, left 0
+  20 in stock, 50 buyers, 1 server(s), lock in memory: sold 20, left 0
+  20 in stock, 50 buyers, 2 server(s), lock in memory: sold 29, left 0
+  20 in stock, 50 buyers, 2 server(s), lock in memory: sold 30, left 0
+  20 in stock, 50 buyers, 2 server(s), lock in memory: sold 34, left 0
+two_databases
+  take stock, then save the order. 33 of 100 stopped halfway: 67 orders, 100 mugs gone, 33 lost
+  take stock, then save the order. 26 of 100 stopped halfway: 74 orders, 100 mugs gone, 26 lost
+  take stock, then save the order. 30 of 100 stopped halfway: 70 orders, 100 mugs gone, 30 lost
+  pending, hold, sell, confirm. 24 of 100 stopped halfway, some calls repeated: 86 orders, 86 mugs gone, 0 lost, still pending 0
+  pending, hold, sell, confirm. 33 of 100 stopped halfway, some calls repeated: 73 orders, 73 mugs gone, 0 lost, still pending 0
+  pending, hold, sell, confirm. 35 of 100 stopped halfway, some calls repeated: 73 orders, 73 mugs gone, 0 lost, still pending 0

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="A closed steel trunk. The lid opens, and the labels color and price jump out and hang on hooks where everyone can read them.">
+<style>
+.s8.play .lid{transform-origin:78px 236px;animation:s8o .7s .4s cubic-bezier(.3,1.4,.5,1) both}
+.s8.play .t1{animation:s8a .9s .9s cubic-bezier(.3,1,.4,1) both}
+.s8.play .t2{animation:s8b .9s 1.3s cubic-bezier(.3,1,.4,1) both}
+.s8.play .sw{transform-box:fill-box;transform-origin:50% 0;animation:s8s .3s 1.9s 5 alternate ease-in-out}
+.s8.play .aside{animation:s8f .4s both}
+.s8.play .spark{animation:s8g .5s 1s both}
+.s8.play .wins{animation:s8u .5s 2.3s both}
+@keyframes s8o{from{transform:none}to{transform:rotate(-38deg)}}
+@keyframes s8a{from{transform:translate(-270px,80px) scale(.3);opacity:0}45%{transform:translate(-170px,-120px) scale(1.1);opacity:1}}
+@keyframes s8b{from{transform:translate(-360px,80px) scale(.3);opacity:0}45%{transform:translate(-230px,-130px) scale(1.1);opacity:1}}
+@keyframes s8s{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes s8f{to{opacity:.1}}
+@keyframes s8g{from{opacity:0}}
+@keyframes s8u{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<path class="fill spark" d="M96 232 L60 120 L190 180 L236 92 L262 184 L340 150 L286 232Z" fill="#fff0b5"/>
+<g data-part="the-box">
+  <path class="fill" d="M78 238 H302 V346 H78Z" fill="#c9d3de"/><path class="k" d="M78 238 V346 Q190 351 302 346 V238 M78 238 H302 M104 240 V348 M276 240 V348 M78 292 H104 M276 292 H302"/>
+  <g class="lid"><path class="fill" d="M72 236 Q74 200 106 198 H274 Q306 200 308 236Z" fill="#aab8c6"/><path class="k" d="M72 236 Q74 200 106 198 H274 Q306 200 308 236Z M104 236 V200 M276 236 V200"/></g>
+  <text class="k small" x="190" y="326">details</text>
+</g>
+<g data-part="one-key"><path class="fill" d="M176 242 h28 v34 h-28z" fill="#ffd36b"/><path class="d" d="M176 242 h28 v34 h-28z M190 254 v10"/><path class="d" d="M226 288 a10 10 0 1 0 .1 0 M236 290 L262 276 M252 281 l5 8"/></g>
+<g data-part="split">
+  <path class="k" d="M370 170 Q488 165 608 170 M378 170 V350 M600 170 V350"/><path class="k" d="M432 170 v12 q0 8 8 8 M536 170 v12 q0 8 8 8"/>
+  <g class="t1"><g class="sw"><path class="fill" d="M394 196 h86 v52 h-86z" fill="#5fc9c4"/><path class="r" d="M437 186 L394 200 V248 H480 V200Z"/><text class="r small" x="437" y="231" style="fill:#0d4f3a">color</text></g></g>
+  <g class="t2"><g class="sw"><path class="fill" d="M498 196 h86 v52 h-86z" fill="#ffe45c"/><path class="r" d="M541 186 L498 200 V248 H584 V200Z"/><text class="r small" x="541" y="231">price</text></g></g>
+</g>
+<g data-part="empty-columns" class="aside"><path class="fill" d="M34 34 h42 v24 h-42z M118 58 h42 v24 h-42z M160 82 h42 v24 h-42z" fill="#cfe0ff"/><path class="a" d="M34 34 H244 V130 H34Z M34 58 H244 M34 82 H244 M34 106 H244 M76 34 V130 M118 34 V130 M160 34 V130 M202 34 V130"/><text class="a small" x="139" y="158">mostly empty</text></g>
+<g data-part="no-guard" class="aside"><path class="v" d="M414 60 h74 M530 60 h84"/><text class="v small" x="450" y="52">color</text><text class="v small" x="572" y="52">colour</text><text class="v" x="509" y="58">?</text><text class="v small" x="512" y="92">nobody checks</text></g>
+<g data-part="choose" class="wins"><text class="d" x="488" y="318">search by these</text><path class="d" d="M488 288 V264 M479 274 L488 262 L497 274"/><text class="d small" x="190" y="388">only shown</text></g>
+</svg>

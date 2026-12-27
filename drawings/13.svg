@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="A phone sends the same paper plane twice. The first one lands and one coin drops. The second one bounces off. She pays once.">
+<style>
+.s13.play .p1{animation:s13a 1s .2s cubic-bezier(.4,0,.6,1) both}
+.s13.play .p2{animation:s13b 1.5s 1.5s cubic-bezier(.3,0,.5,1) both}
+.s13.play .coin{animation:s13c .6s 1.2s cubic-bezier(.4,0,.7,1.3) both}
+.s13.play .box{animation:s13j .09s 1.15s 4 alternate,s13j .09s 2.2s 6 alternate}
+.s13.play .say{transform-box:fill-box;transform-origin:100% 100%;animation:s13s .4s 2.4s cubic-bezier(.3,1.7,.5,1) both}
+.s13.play .aside{animation:s13f .4s both}
+.s13.play .wins{animation:s13u .5s 2.8s both}
+@keyframes s13a{70%{opacity:1}to{transform:translate(266px,36px) scale(.5);opacity:0}}
+@keyframes s13b{45%{transform:translate(206px,-22px)}60%{transform:translate(150px,30px) rotate(-50deg)}to{transform:translate(96px,150px) rotate(-130deg);opacity:.0}}
+@keyframes s13c{from{transform:translateY(-120px);opacity:0}}
+@keyframes s13j{to{transform:translateX(5px)}}
+@keyframes s13s{from{transform:scale(0)}}
+@keyframes s13f{to{opacity:.1}}
+@keyframes s13u{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<g data-part="the-lost-reply"><path class="fill" d="M42 128 H142 V310 H42Z" fill="#cfe0ff"/><path class="fill" d="M54 150 H130 V280 H54Z" fill="#fff"/><path class="a" d="M54 128 H130 Q142 128 142 142 V296 Q142 310 130 310 H54 Q42 310 42 296 V142 Q42 128 54 128Z M54 150 H130 V280 H54Z M84 296 h16"/><path class="fill" d="M64 232 h56 v28 h-56z" fill="#ffe45c"/><path class="a" d="M64 232 h56 v28 h-56z"/><text class="a small" x="92" y="253">Pay</text><text class="a small" x="92" y="190">₹2,000</text></g>
+<g data-part="the-key">
+  <g class="p1"><path class="fill" d="M176 152 L268 128 L222 186 L212 164Z" fill="#fff3b0"/><path class="k" d="M176 152 L268 128 L222 186 L212 164Z M212 164 L268 128"/><text class="k small" x="226" y="118">k-7f</text></g>
+  <g class="p2"><path class="fill" d="M176 252 L268 228 L222 286 L212 264Z" fill="#fff3b0"/><path class="k" d="M176 252 L268 228 L222 286 L212 264Z M212 264 L268 228"/><text class="k small" x="226" y="218">k-7f</text></g>
+</g>
+<g data-part="together" class="box"><path class="fill" d="M420 178 H584 V312 H420Z" fill="#c9f0da"/><path class="fill" d="M406 150 H598 V180 H406Z" fill="#7fd3a4"/><path class="r" d="M420 180 V312 Q502 317 584 312 V180 M406 150 Q502 145 598 150 V180 Q502 184 406 180Z M464 165 H540"/><text class="r small" x="502" y="214">key + work</text></g>
+<g data-part="choose"><g class="coin"><circle class="fill" cx="502" cy="264" r="31" fill="#ffd36b"/><circle class="d" cx="502" cy="264" r="31"/><circle class="d" cx="502" cy="264" r="23"/><text class="d" x="502" y="274">₹</text></g><text class="d wins" x="502" y="352">paid once</text></g>
+<g data-part="same-answer" class="say"><path class="fill" d="M288 188 H388 V236 H370 L380 254 L350 236 H288Z" fill="#fff"/><path class="r" d="M288 188 Q338 184 388 188 V236 H372 L382 254 L350 236 H288Z"/><text class="r small" x="338" y="219">"paid"</text></g>
+<g data-part="reports" class="aside"><path class="fill" d="M494 42 h72 v46 h-72z M508 54 h72 v46 h-72z" fill="#d7c9f5"/><path class="v" d="M508 88 H494 V42 H566 V54 M508 54 h72 v46 h-72z M508 54 L544 80 L580 54"/><text class="v small" x="446" y="78">twice?</text></g>
+<g data-part="outbox" class="aside"><path class="fill" d="M284 330 H380 L392 372 H272Z" fill="#ffd9d2"/><path class="d" d="M284 330 H380 L392 372 H272Z M302 330 V304 H362 V330 M302 304 L332 320 L362 304"/><text class="d small" x="332" y="398">outbox</text></g>
+<g data-part="services" class="aside"><circle class="fill" cx="66" cy="370" r="15" fill="#fff3b0"/><circle class="fill" cx="136" cy="370" r="15" fill="#fff3b0"/><circle class="fill" cx="206" cy="370" r="15" fill="#fff3b0"/><circle class="k" cx="66" cy="370" r="15"/><circle class="k" cx="136" cy="370" r="15"/><circle class="k" cx="206" cy="370" r="15"/><path class="k" d="M86 370 h26 M104 362 l9 8 -9 8 M156 370 h26 M174 362 l9 8 -9 8"/><text class="k small" x="136" y="410">same key all the way</text></g>
+</svg>

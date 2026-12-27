@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="A wedding hall with notes about other features around it. The wind blows the notes away, and the hall lights up: one hall, one date, one family.">
+<style>
+.s1.play .hall{transform-origin:320px 340px;animation:s1h 1.1s 1.3s cubic-bezier(.3,1.5,.5,1) both}
+.s1.play .away{animation:s1w 1.1s ease-in both}
+.s1.play .w2{animation-delay:.2s}.s1.play .w3{animation-delay:.4s}.s1.play .w4{animation-delay:.6s}
+.s1.play .lit{animation:s1l .5s 1.9s both}
+.s1.play .toran{transform-origin:320px 120px;animation:s1t .55s 1.9s 4 alternate ease-in-out both}
+@keyframes s1h{from{transform:none}to{transform:scale(1.22)}}
+@keyframes s1w{30%{transform:translate(-14px,4px) rotate(-5deg)}to{transform:translate(520px,-210px) rotate(70deg);opacity:0}}
+@keyframes s1l{from{opacity:0}to{opacity:1}}
+@keyframes s1t{from{transform:skewX(-4deg)}to{transform:skewX(4deg)}}
+</style>
+<circle class="fill lit" cx="320" cy="250" r="165" fill="#fff0b5"/>
+<g class="hall">
+<g data-part="the-promise">
+  <path class="fill" d="M214 344 V204 H426 V344Z" fill="#ffc9b8"/><path class="fill" d="M196 206 Q210 158 262 154 Q286 104 320 98 Q354 104 378 154 Q430 158 444 206Z" fill="#ff9d7a"/>
+  <path class="fill lit" d="M236 300 V256 Q252 236 268 256 V300Z M372 300 V256 Q388 236 404 256 V300Z" fill="#ffd84a"/>
+  <path class="d" d="M214 344 V206 M426 344 V205 M196 206 Q210 158 262 154 Q286 104 320 98 Q354 104 378 154 Q430 158 444 206 Q320 200 196 206 M320 98 V72 M320 74 L346 82 L320 91 M180 346 Q320 340 460 346"/>
+  <path class="d" d="M236 300 V256 Q252 236 268 256 V300Z M372 300 V256 Q388 236 404 256 V300Z M292 344 V282 Q320 250 348 282 V344 M320 266 V344"/>
+  <text class="d small" x="320" y="190">one hall, one date</text>
+</g>
+<g data-part="choose" class="toran"><path class="a" d="M206 212 Q234 246 263 214 Q292 246 320 214 Q348 246 377 214 Q406 246 434 212"/><path class="fill" d="M226 228 l8 12 8 -12z M284 230 l8 12 8 -12z M340 230 l8 12 8 -12z M398 228 l8 12 8 -12z" fill="#ff9500"/><path class="r" d="M206 212 v20 M263 214 v14 M320 214 v14 M377 214 v14 M434 212 v20"/></g>
+</g>
+<g data-part="in-and-out"><g class="away"><path class="fill" d="M36 62 L150 50 L156 112 L42 122Z" fill="#cfe0ff"/><path class="a" d="M36 62 L150 50 L156 112 L42 122Z"/><text class="a small" x="96" y="94">photos</text><path class="d" d="M50 108 L142 64"/></g>
+<g class="away w2"><path class="fill" d="M40 152 L146 160 L140 220 L36 210Z" fill="#cfe0ff"/><path class="a" d="M40 152 L146 160 L140 220 L36 210Z"/><text class="a small" x="91" y="194">offers</text><path class="d" d="M50 204 L132 168"/></g></g>
+<g data-part="questions" class="away w3"><path class="fill" d="M492 48 L600 58 L594 142 L486 132Z" fill="#c9f0da"/><path class="r" d="M492 48 L600 58 L594 142 L486 132Z M516 84 q2 -20 18 -17 q16 5 2 21 q-7 6 -6 12 M530 112 v1 M558 88 q2 -18 16 -15 q13 5 1 19 q-6 5 -5 10 M570 115 v1"/></g>
+<g data-part="numbers" class="away w4"><path class="fill" d="M486 184 L606 176 L610 238 L490 246Z" fill="#fff3b0"/><path class="k" d="M486 184 L606 176 L610 238 L490 246Z"/><text class="k small" x="548" y="218">12 lakh</text></g>
+<g data-part="owners"><path class="fill" d="M506 344 V290 H598 V344Z" fill="#d7c9f5"/><path class="v" d="M506 344 V290 H598 V344 M496 291 L552 262 L608 291Z M462 330 H494 M484 322 L496 330 L484 339"/><text class="v small" x="552" y="326">₹</text><text class="v small" x="552" y="372">payments</text></g>
+</svg>

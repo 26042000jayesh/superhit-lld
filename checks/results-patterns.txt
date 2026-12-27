@@ -1,0 +1,160 @@
+MySQL 8.0.46-0ubuntu0.24.04.6 REPEATABLE-READ
+p06
+  50 families, one hall, one date, check, then insert: bookings 5 to 48 in 20 runs: [5, 32, 47, 36, 48, 27, 44, 48, 36, 19, 37, 46, 37, 44, 42, 20, 26, 27, 35, 28]
+  50 families, one hall, one date, the same in a transaction: bookings 24 to 50 in 20 runs: [36, 33, 40, 48, 49, 32, 33, 42, 41, 43, 47, 24, 40, 48, 47, 40, 37, 50, 39, 50]
+  50 families, one hall, one date, the unique rule: bookings 1 to 1 in 20 runs: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  the date again: Duplicate entry '9-2026-12-05-1' for key 'bookings.one_family_per_date' | the same request again: Duplicate entry 'r1' for key 'bookings.one_try'
+  adding the rule when doubles exist: (1062, "Duplicate entry '9-2026-12-05-1' for key 'bookings.one_family_per_date'")
+  booked, then active set to NULL, next family: accepted | a third while the second is active: 1062 | rows kept 2
+  three days in one insert, the third is taken: 1062 | rows for that family 0
+  two families want the same three days, in opposite order, 100 times: {'deadlock': 99, 'got all three': 100, 'taken': 1} | rows left each time [3]
+  two families want the same three days, both sorted, 100 times: {'deadlock': 2, 'got all three': 100, 'taken': 98} | rows left each time [3]
+  5 to 7 December is booked, stored as from and to. 6 to 8 December: accepted
+  50 families, 50 different dates, 20 ms of work each, locking the hall row: 1.34 s {'ok': 50}
+  50 families, 50 different dates, 20 ms of work each, the unique rule: 0.31 s {'ok': 50}
+  the winner keeps the transaction open for 2 s: the loser waits 2.0 s, then 1062
+p06_why
+  look, then insert, READ COMMITTED, no rule, 50 families, 10 runs: bookings [49, 50, 47, 49, 50, 49, 47, 49, 47, 50] {'booked': 487, 'taken': 13}
+  look, then insert, REPEATABLE READ, no rule, 50 families, 10 runs: bookings [50, 49, 49, 50, 50, 50, 49, 49, 50, 47] {'booked': 493, 'taken': 7}
+  look, then insert, SERIALIZABLE, no rule, 50 families, 10 runs: bookings [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] {'booked': 10, 'deadlock': 490}
+  look, then insert, REPEATABLE READ and FOR UPDATE, no rule, 50 families, 10 runs: bookings [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] {'booked': 10, 'deadlock': 490}
+  look, then insert, READ COMMITTED and FOR UPDATE, no rule, 50 families, 10 runs: bookings [50, 44, 40, 37, 48, 41, 48, 50, 37, 47] {'booked': 442, 'taken': 58}
+  the second insert waits, and the first does a commit: the second gets 1062 | locks on the index entry (1142 = not allowed to look): (('X,REC_NOT_GAP', 'GRANTED', '9, 1037701, 1, 1'), ('S', 'WAITING', '9, 1037701, 1, 1'))
+  the second insert waits, and the first does a rollback: the second gets accepted | locks on the index entry (1142 = not allowed to look): (('X,REC_NOT_GAP', 'GRANTED', '9, 1037701, 1, 1'), ('S', 'WAITING', '9, 1037701, 1, 1'))
+  49 refused inserts, then a good one: its id is 51
+  INSERT IGNORE on a taken date: rows 0 | INSERT IGNORE with a date that does not exist: rows 1 saved as 0000-00-00
+  ON DUPLICATE KEY UPDATE on a taken date: it now belongs to family 77
+  the loser got its error but left its transaction open: cancelling that booking waits (1205 after 1 s)
+  split into partitions by family, unique on hall and date: (1503, "A PRIMARY KEY must include all columns in the table's partitioning function (prefixed columns are not considered).") | by hall: accepted
+p07
+  someone picked the slot and left. 40 others ask later. Without an end time: 0 get it | with one: 1
+  a lock kept while someone pays, the next person: error 1205 after 3.0 s (limit set to 3, the default is 50)
+  20 taps on "more time": worked 1 time, minutes left 15 | by someone else 0 | after it ended 0
+  one person opens 20 tabs and picks 20 slots, unique on (user, active): {'1062': 19, 'held': 1}
+  5 workers tidy 300 old holds, waiting for each other: 0.37 s, each did [1213, 1213, 1213, 1213, 300]
+  5 workers tidy 300 old holds, with SKIP LOCKED: 0.12 s, each did [1213, 80, 60, 80, 60]
+  5 workers tidy 300 old holds, with SKIP LOCKED on READ COMMITTED: 0.10 s, each did [60, 60, 60, 60, 60]
+p08
+  5 people each change one field of one form, write the whole form back: edits lost without a word [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] | told to look again [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  5 people each change one field of one form, updated_at as the version: edits lost without a word [4, 0, 4, 4, 4, 4, 4, 4, 4, 4] | told to look again [0, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+  5 people each change one field of one form, a version number: edits lost without a word [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | told to look again [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  5 people each change one field of one form, a version number, and try again: edits lost without a word [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | told to look again [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  locking the row while saving an old form: the other edit is now 0 (it was 1)
+  50 people add 1 to one number, version and try again: 1120 tries, the unluckiest needed 46, 0.62 s, total 50
+  50 people add 1 to one number, one statement: 50 tries, the unluckiest needed 1, 0.31 s, total 50
+  limit ₹1,000, two people add ₹400 to an order of ₹400, no version on the order: {'added': 2} total 1200
+  limit ₹1,000, two people add ₹400 to an order of ₹400, version on the order: {'added': 1, 'look again': 1} total 800
+p03
+  "ship" and "cancel" at the same moment, 100 orders, yes/no columns: both went ahead 100 times
+  "ship" and "cancel" at the same moment, 100 orders, if in the code, then update: both went ahead 100 times
+  "ship" and "cancel" at the same moment, 100 orders, the old status in the WHERE: both went ahead 0 times
+  yes/no columns, an order that is shipped and cancelled: 100 exist
+  ENUM accepts a wrong move: delivered to placed 1 row changed
+  CHECK can compare with the old value: (3819, "Check constraint 'c' is violated.")
+  100 parcels, news arrives in any order and "shipped" twice, last news wins: wrong at the end 73
+  100 parcels, news arrives in any order and "shipped" twice, only forward: wrong at the end 0
+  20 requests to ship one order, lock the row first: {'moved': 1, 'no': 19} | history rows 1
+p09
+  one payment sent 5 times at once, nothing: charged [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+  one payment sent 5 times at once, "same amount in the last 5 minutes?": charged [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+  one payment sent 5 times at once, a key: charged [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  the same parent pays the same fee for a second child, "same amount" check: refused
+  the repeat waits, gets 1062, then reads the reply. With a SELECT before the insert: plain read None | read FOR SHARE ('paid',)
+  the repeat waits, gets 1062, then reads the reply. With the insert first: plain read ('paid',) | read FOR SHARE ('paid',)
+  the same key from another user: accepted
+p10
+  100 orders, the program stops now and then, told before the commit: saved 76, never heard 0, heard but never saved 24, messages 100
+  100 orders, the program stops now and then, told after the commit: saved 100, never heard 24, heard but never saved 0, messages 76
+  100 orders, the program stops now and then, told outbox: saved 100, never heard 0, heard but never saved 0, messages 113
+  4 workers, 400 messages, 5 runs, plain SELECT: (sent, workers lost to a deadlock, seconds) [(1600, 0, 0.96), (1600, 0, 0.97), (1600, 0, 0.95), (1600, 0, 0.95), (1600, 0, 0.94)]
+  4 workers, 400 messages, 5 runs, FOR UPDATE: (sent, workers lost to a deadlock, seconds) [(420, 3, 0.99), (420, 3, 0.99), (420, 3, 0.99), (420, 3, 0.98), (420, 3, 1.0)]
+  4 workers, 400 messages, 5 runs, FOR UPDATE SKIP LOCKED: (sent, workers lost to a deadlock, seconds) [(400, 0, 0.27), (400, 0, 0.27), (400, 0, 0.33), (400, 0, 0.26), (400, 0, 0.33)]
+  4 workers, 400 messages, 5 runs, FOR UPDATE SKIP LOCKED on READ COMMITTED: (sent, workers lost to a deadlock, seconds) [(400, 0, 0.28), (400, 0, 0.39), (400, 0, 0.41), (400, 0, 0.27), (400, 0, 0.28)]
+  "give me ids after the last one I saw": first look [2] | next look [] | with "not sent yet" [1, 2]
+  message 3 of 50 always fails, stop at the first failure: delivered 2
+  message 3 of 50 always fails, try later, longer each time: delivered 49
+p05
+  200 deliveries, about 1 in 10 stops halfway, a number, and a history saved after it: the number says 969, the history says 873
+  200 deliveries, about 1 in 10 stops halfway, both in one transaction: the number says 873, the history says 873
+  100 bags, 50 buyers want 10 each, add up, then insert: {'sold': 50} left -400
+  100 bags, 50 buyers want 10 each, add up FOR UPDATE, then insert: {'1213': 49, 'sold': 1} left 90
+  100 bags, 50 buyers want 10 each, lock the item first: {'not enough': 40, 'sold': 10} left 0
+  50 deliveries at once, 20 ms of other work in each, add a row each: 0.30 s
+  50 deliveries at once, 20 ms of other work in each, change one number: 1.31 s
+  a loss on 28 March, written down on 4 April. Stock at the end of March, as we know it now: 65 | as the report of 1 April said: 70
+  5 lakh movements: add up all 64.9 ms | last closing and what came after 0.6 ms | same answer True
+p11
+  10 pages of 20, offset. One new flat after each page: seen twice 9 | two removed after each page: never shown, though still there 18
+  10 pages of 20, cursor. One new flat after each page: seen twice 0 | two removed after each page: never shown, though still there 0
+  the page after 100,000 rows, offset: index entries read 100020, 17.7 ms
+  the page after 100,000 rows, (created_at, id) < (…): index entries read 100021, 19.7 ms
+  the page after 100,000 rows, created_at <= … and (…): index entries read 21, 0.7 ms
+  with a filter that 1 in 100 passes: entries read 1787 1.9 ms | with pets in the index 20 0.4 ms
+  going back to page 1: flip the sign and the order, then reverse: True | flip only the sign: gives the very top instead: True (the same here, as this was page 2)
+  from page 6, flip only the sign: do you land on page 1? True
+  40 flats sorted by rent, 8 with no rent, pages of 5: shown 5 | with coalesce(rent, 999999): 40
+p02
+  50 students join one batch at once. A list in one column keeps [1, 1, 1, 1, 2] | one row each keeps [50, 50, 50, 50, 50]
+  30 seats, 50 requests (5 of them repeats), count the rows, then insert: {'already in': 5, 'in': 45} | rows 45 | counter 0
+  30 seats, 50 requests (5 of them repeats), a counter with a condition, in one transaction: {'already in': 1, 'full': 19, 'in': 30} | rows 30 | counter 30
+  6 lakh rows, key (student, batch). One student: entries read 4 0.2 ms | one batch: 599695 60.1 ms | with (batch, student) too: 300 0.8 ms type=ref key=other_way rows=299 Using index
+  left and joined again: accepted | joined twice at once: 1062 | in the batch on 10 May: 0 | on 10 August: 1
+  3 batches at ₹1,000 and payments of ₹2,000. Both joined to the student: fees, paid = (Decimal('6000'), Decimal('6000')) | added up separately: (Decimal('3000'), Decimal('2000'))
+p04
+  1000 old bills. 30 of 100 prices go up, and tax changes on 30. Bills that now show another total: 500 when they join to the product, 0 when they use the copy
+  the page showed ₹1,000 and it still is: rows 1 | it became ₹1,300 meanwhile: rows 0
+  read the price, then insert, and it changes in between: saved 130000 while the price is 140000
+  ₹100 off, over lines of [33333, 33333, 33334] paise. Rounded one by one: [3333, 3333, 3333], sum 9999 | last paise given out: [3333, 3333, 3334], sum 10000
+  ₹100 off, over lines of [100000, 100000, 100000] paise. Rounded one by one: [3333, 3333, 3333], sum 9999 | last paise given out: [3334, 3333, 3333], sum 10000
+  1,000 orders of 5 lines: the rounded discounts don't add up in 403 | with the leftover paise given out: 0
+  refund one kurta after the price went from ₹1,000 to ₹1,200 and tax from 5% to 12%: from the product 1344 | from the copy 1050 rupees
+p12
+  a shop with 1 lakh reviews. Work it out each time: entries read 100001 13.4 ms | read the copy: 1 0.1 ms
+  a cache runs out, 50 people arrive, everyone rebuilds it: worked out 50 times, 0.55 s
+  a cache runs out, 50 people arrive, one rebuilds, the others wait: worked out 1 times, 0.27 s
+  50 people review one shop at once, 20 ms of other work inside: 1.35 s, copy (50, 250), reviews 50
+  rebuilding while 10 reviews arrive, count, then write the result: copy says 55 | really 60
+  rebuilding while 10 reviews arrive, lock the copy first, and writers change the copy first: copy says 70 | really 70
+  10 pieces of news in the wrong order. Last one wins: 4 | only a higher version: 10 | right: 10
+p01
+  one row for the class. 20 people book 3 January. Seats for 10 January: 0
+  a row for each session: 3 January and 10 January have [0, 20] left
+  the job that makes 8 weeks of sessions, run 5 times at once: {'ok': 5} sessions 8 | seats on 3 January still 0
+  "not on 17 January". Delete the row, and the job runs again: it is open | mark it cancelled, and the job runs again: cancelled
+  24 January moves to Saturday evening, then the job runs: sessions 8 | starts 2027-01-23 17:00:00 | with starts_at as the unique column, the job adds the old one again: accepted
+  7:00 every Sunday in America/New_York, in UTC: ['07 Mar 12:00', '14 Mar 11:00']
+  7:00 every Sunday in Asia/Kolkata, in UTC: ['07 Mar 01:30', '14 Mar 01:30']
+  a full copy of the class for each week: rows to change when it is renamed 52
+P6: 50 families at once: 201 1, 409 49, anything else 0 { error: 'date_taken', message: 'Someone just booked that date.' }
+P6: the winner asks again 200 the same booking
+P6: another date 201 | not a date throws ER_TRUNCATED_WRONG_VALUE
+P6: after she cancels 201
+P6: a different unique rule breaks: throws ER_DUP_ENTRY (not a 409 for the date)
+P1: job run 5 times at once {"undefined":5} sessions 8 | first 2027-01-03 07:00:00 | 3 Jan places 0 | 17 Jan cancelled
+P2: 50 requests from 45 students, 30 seats {"200":5,"201":30,"409":15} rows 30 counter 30 | no such batch 404 | no such student 409 | a member again, batch full 200
+P3: ship and cancel at once, 100 orders: both 0 lines of history 100
+P3: customer ships 403 | ship 200 | ship again 200 | cancel now 409 | unknown move 404 | no such order 404 | 20 at once {"200":20} lines 2
+P3: shuffled news, 100 parcels: wrong 0 | news for a cancelled order accepted false cancelled | unknown news false
+P3: the plain `if` inside a transaction: both 100 of 100
+P4: same price and tax 201 | only the tax changed {
+  code: 409,
+  error: 'price_changed',
+  now: { price: 100000, tax_bp: 1200 }
+} | both 409 | no such product 404 | saved [ { name: 'Kurta', unit_price: 100000, tax_bp: 500, quantity: 2 } ]
+P4: split [ 3334, 3333, 3333 ] | 1,000 orders of 5: wrong sums 0
+P5: 50 buyers want 10 of 100 bags {"201":10,"409":40} left 0 | SUM comes back as string
+P5: buys the last 50, the reply is lost, the same request again 201 200 | ten times at once {"200":10} left 0
+P7: 40 at once 1 got it | paid late, nobody else came true | paid late, someone else has it false | the new one pays true | the same news again false
+P7: one person, 20 tabs: holds 1 | after it ended, with no job 1
+P7: 20 taps for more time, worked 1 time
+P8: 5 saves of "1" {"200":1,"412":4} | told 2 | no version sent 428 | W/"2" 200 | rubbish 400 | deleted meanwhile 404 404
+P8: merge {"out":{"price":450,"name":"Cotton kurta"},"ask":["size"]}
+P9: one payment, 5 at once {"200":1,"409":4} charged 1 | again { code: 200, state: 'paid' } | other amount 422 | other user, same key 200 charged 2
+P9: stops before the charge: left as started | app asks again 409 | after the job paid | charged 1 time
+P9: stops after the charge: left as started | app asks again 409 | after the job paid | charged 1 time
+P9: the job runs on a paid row, and the gateway answers no: state paid
+P10: 40 orders, 4 workers: each sent [ 10, 10, 10, 10 ] heard 40 different 40 body { id: 1, total: 100, orderId: 1 }
+P10: one bad message of 10: others heard 9 | it waits 1 try, next in 2 s
+P11: 200 flats, dateStrings false: shown 20 in 2 pages, repeated 0 | a broken cursor 400 | asks for a million 100
+P11: 200 flats, dateStrings true: shown 200 in 10 pages, repeated 0 | a broken cursor 400 | asks for a million 100
+P12: 50 reviews from 40 people at once {"ok":50} copy { n: 40, stars: 120 } truth { n: 40, stars: 120 } | 2 stars, then 5 { count: 1, average: 2 } { count: 1, average: 5 }

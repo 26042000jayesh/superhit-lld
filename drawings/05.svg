@@ -1,0 +1,36 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="A key with the number 42. The email on the name card changes, the number does not, the orders stay attached, and the key still opens the lock.">
+<style>
+.s5.play .lock{animation:s5k .8s 1.3s cubic-bezier(.4,0,.2,1) both}
+.s5.play .turn{transform-box:fill-box;transform-origin:50% 50%;animation:s5t .5s 2.1s ease-in-out both}
+.s5.play .shackle{animation:s5o .5s 2.6s cubic-bezier(.3,1.7,.5,1) both}
+.s5.play .old{transform-origin:60px 60px;animation:s5p .7s .2s ease-in both}
+.s5.play .new{animation:s5n .5s .8s cubic-bezier(.3,1.5,.5,1) both}
+.s5.play .aside{animation:s5f .4s 1s both}
+.s5.play .glow{transform-box:fill-box;transform-origin:center;animation:s5g .7s 2.6s both}
+.s5.play .wins{animation:s5u .5s 2.8s both}
+@keyframes s5k{to{transform:translateX(-66px)}}
+@keyframes s5t{50%{transform:scaleY(-.1)}to{transform:scaleY(-1)}}
+@keyframes s5o{to{transform:translateY(-26px) rotate(3deg)}}
+@keyframes s5p{to{transform:rotate(40deg) translate(60px,260px);opacity:0}}
+@keyframes s5n{from{transform:scale(1.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes s5f{to{opacity:.12}}
+@keyframes s5g{from{transform:scale(.2);opacity:0}}
+@keyframes s5u{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.s5 .new{opacity:0}.s5.play .new{opacity:1}
+</style>
+<g class="lock"><circle class="fill glow" cx="452" cy="236" r="112" fill="#fff0b5"/></g>
+<g data-part="choose" class="lock">
+  <path class="k shackle" d="M412 190 V150 Q414 110 452 110 Q490 110 492 150 V190"/>
+  <path class="fill" d="M388 188 H516 V300 H388Z" fill="#ffd36b"/><path class="k" d="M388 188 Q452 183 516 188 L518 300 Q452 305 387 300Z"/><path class="k" d="M388 244 h24 M452 230 v1"/>
+  <text class="k wins" x="452" y="344">it still opens</text>
+</g>
+<g data-part="made-up-ids"><circle class="fill" cx="196" cy="244" r="50" fill="#ffb84a"/><circle class="d" cx="196" cy="244" r="50"/><text class="d" x="196" y="254" style="font-size:38px">42</text>
+  <g class="turn"><path class="fill" d="M246 236 H376 V252 H246Z" fill="#ffb84a"/><path class="d" d="M246 236 H376 V252 H246 M334 252 v24 h14 v-24 M358 252 v18 h12 v-18"/><path d="M246 212 v1" class="d" style="opacity:0"/></g></g>
+<g data-part="the-change"><path class="fill" d="M40 40 L246 30 L250 118 L44 126Z" fill="#cfe0ff"/><path class="a" d="M40 40 L246 30 L250 118 L44 126Z"/><circle class="a" cx="74" cy="70" r="13"/><path class="a" d="M54 108 Q56 86 74 86 Q92 86 94 106"/><text class="a small" x="166" y="66">Meera</text>
+  <g class="old"><text class="a small" x="168" y="96">@old.in</text></g><g class="new"><text class="r small" x="168" y="96">@new.in</text></g></g>
+<g data-part="foreign-keys"><path class="a" d="M160 280 Q120 300 112 330 M182 293 Q172 312 170 330 M208 293 Q222 310 228 330"/><path class="fill" d="M84 330 h48 v44 h-48z M146 330 h48 v44 h-48z M208 330 h48 v44 h-48z" fill="#cfe0ff"/><path class="a" d="M84 330 h48 v44 h-48z M146 330 h48 v44 h-48z M208 330 h48 v44 h-48z M94 346 h28 M94 358 h18 M156 346 h28 M156 358 h18 M218 346 h28 M218 358 h18"/><text class="a small" x="170" y="400">orders</text></g>
+<g data-part="uuid" class="aside"><path class="fill" d="M50 172 L128 166 L132 200 L54 206Z" fill="#d7c9f5"/><path class="v" d="M50 172 L128 166 L132 200 L54 206Z M132 190 Q142 196 150 212"/><text class="v small" x="90" y="193">9f3c…</text></g>
+<g data-part="two-columns" class="aside"><circle class="r" cx="320" cy="76" r="25"/><circle class="r" cx="354" cy="76" r="25"/><text class="r small" x="337" y="128">a pair</text></g>
+<g data-part="types" class="aside"><circle class="fill" cx="574" cy="74" r="28" fill="#ffd36b"/><circle class="k" cx="574" cy="74" r="28"/><text class="k small" x="574" y="81">₹</text><text class="k small" x="574" y="128">in paise</text></g>
+<g data-part="deleting" class="aside"><path class="fill" d="M548 330 H608 V382 H548Z" fill="#ffd9d2"/><path class="d" d="M548 330 H608 V382 H548Z M556 338 L600 374 M600 338 L556 374"/><text class="d small" x="578" y="406">deleted</text></g>
+</svg>

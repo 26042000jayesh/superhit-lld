@@ -1,0 +1,37 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="A train berth with a tag that says held, and an hourglass. The sand runs out, the tag falls off, and the berth is free again.">
+<style>
+.s12.play .glass{transform-origin:500px 216px;animation:s12g .7s .2s cubic-bezier(.4,0,.2,1) both}
+.s12.play .top{transform-origin:500px 210px;animation:s12t 1.4s .9s linear both}
+.s12.play .bottom{transform-origin:500px 282px;animation:s12b 1.4s .9s linear both}
+.s12.play .thread{animation:s12h 1.4s .9s both}
+.s12.play .held{transform-origin:128px 196px;animation:s12d .9s 2.3s cubic-bezier(.5,0,.9,.6) both}
+.s12.play .wheels{animation:s12w .16s .4s 20 alternate}
+.s12.play .aside{animation:s12f .4s both}
+.s12.play .wins{transform-box:fill-box;transform-origin:center;animation:s12u .5s 2.7s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes s12g{from{transform:rotate(-180deg)}}
+@keyframes s12t{from{transform:none}to{transform:scale(0)}}
+@keyframes s12b{from{transform:scaleY(0)}to{transform:none}}
+@keyframes s12h{0%,90%{opacity:1}to{opacity:0}}
+@keyframes s12d{25%{transform:rotate(26deg)}to{transform:rotate(60deg) translateY(210px);opacity:0}}
+@keyframes s12w{to{transform:translateY(2px)}}
+@keyframes s12f{to{opacity:.1}}
+@keyframes s12u{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.s12 .thread{opacity:0}
+</style>
+<g data-part="the-empty-berth">
+  <path class="fill" d="M34 92 H376 V318 H34Z" fill="#cfe0ff"/><path class="fill" d="M58 116 H352 V178 H58Z" fill="#eaf6ff"/><path class="fill" d="M58 232 H352 V264 H58Z" fill="#6f95e8"/>
+  <g class="wheels"><path class="a" d="M22 92 Q205 80 388 92 M34 94 V318 M376 94 V318 M24 318 Q205 313 386 318 M58 116 H352 V178 H58Z M156 116 V178 M254 116 V178"/><path class="a" d="M58 232 H352 V264 H58Z M66 264 V300 M344 264 V300 M62 232 q4 -18 30 -16 h20 q14 2 12 16"/></g>
+  <circle class="fill" cx="100" cy="338" r="19" fill="#9fb4d8"/><circle class="fill" cx="310" cy="338" r="19" fill="#9fb4d8"/><circle class="a" cx="100" cy="338" r="19"/><circle class="a" cx="310" cy="338" r="19"/><circle class="a" cx="100" cy="338" r="4"/><circle class="a" cx="310" cy="338" r="4"/><path class="a" d="M20 360 H390"/>
+  <text class="a" x="320" y="222">7</text>
+  <g class="held"><path class="fill" d="M136 192 h84 v34 h-84z" fill="#ffd36b"/><path class="d" d="M136 192 h84 v34 h-84z M178 192 V180"/><text class="d small" x="178" y="216">held</text></g>
+</g>
+<g data-part="the-clock"><g class="glass">
+  <path class="fill" d="M452 136 H548 Q546 190 508 212 Q546 236 548 292 H452 Q454 236 492 212 Q454 190 452 136Z" fill="#f4f7fa"/>
+  <path class="fill top" d="M464 166 H536 Q526 192 502 209 H498 Q474 192 464 166Z" fill="#ffb84a"/><path class="fill bottom" d="M460 288 Q466 262 500 254 Q534 262 540 288Z" fill="#ffb84a"/><path class="d thread" d="M500 212 V276" style="stroke:#ffb84a"/>
+  <path class="d" d="M440 134 H560 M440 294 H560 M452 136 Q454 190 492 212 Q454 236 452 292 M548 136 Q546 190 508 212 Q546 236 548 292"/></g><text class="d small" x="500" y="328">10 minutes</text></g>
+<g data-part="release" class="aside"><path class="r" d="M424 92 Q396 40 330 48 M344 36 L327 48 L343 62"/><text class="r small" x="470" y="70">by itself</text></g>
+<g data-part="the-tie" class="aside"><circle class="fill" cx="566" cy="66" r="20" fill="#ffd36b"/><circle class="k" cx="566" cy="66" r="20"/><text class="k small" x="566" y="73">₹</text><circle class="k" cx="606" cy="66" r="20"/><path class="k" d="M606 54 v13 l8 5"/></g>
+<g data-part="outside" class="aside"><path class="fill" d="M46 40 h34 v26 h-34z" fill="#ffd9d2"/><path class="d" d="M46 40 h34 v26 h-34z M52 40 V30 Q54 18 63 18 Q72 18 74 30 V40 M34 70 L94 16"/><text class="d small" x="158" y="54">no waiting</text></g>
+<g data-part="services" class="aside"><path class="fill" d="M430 352 h76 v30 h-76z M540 352 h76 v30 h-76z" fill="#d7c9f5"/><path class="v" d="M430 352 h76 v30 h-76z M540 352 h76 v30 h-76z M510 367 h24 M526 359 l9 8 -9 8"/><text class="v small" x="468" y="374">hold</text><text class="v small" x="578" y="374">pay</text></g>
+<g data-part="choose" class="wins"><path class="fill" d="M118 376 H294 V414 H118Z" fill="#c9f0da"/><path class="r" d="M118 376 Q206 372 294 376 L295 414 Q206 418 119 414Z"/><text class="r" x="206" y="404">free again</text></g>
+</svg>

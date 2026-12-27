@@ -1,0 +1,30 @@
+<svg viewBox="0 0 640 430" role="img" aria-label="A weighing scale with coins on both sides. It swings, then settles exactly level: both sides add up to zero.">
+<style>
+.s10.play .beam{transform-origin:320px 118px;animation:s10b 2.6s .3s ease-in-out both}
+.s10.play .left{animation:s10l 2.6s .3s ease-in-out both}
+.s10.play .right{animation:s10r 2.6s .3s ease-in-out both}
+.s10.play .drop{animation:s10d .4s .1s cubic-bezier(.5,0,.8,1) both}
+.s10.play .drop2{animation:s10d .4s .9s cubic-bezier(.5,0,.8,1) both}
+.s10.play .aside{animation:s10f .4s both}
+.s10.play .wins{transform-box:fill-box;transform-origin:center;animation:s10u .5s 2.8s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes s10b{0%{transform:none}20%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}65%{transform:rotate(-5deg)}82%{transform:rotate(2deg)}to{transform:none}}
+@keyframes s10l{0%{transform:none}20%{transform:translateY(31px)}45%{transform:translateY(-23px)}65%{transform:translateY(13px)}82%{transform:translateY(-5px)}to{transform:none}}
+@keyframes s10r{0%{transform:none}20%{transform:translateY(-31px)}45%{transform:translateY(23px)}65%{transform:translateY(-13px)}82%{transform:translateY(5px)}to{transform:none}}
+@keyframes s10d{from{transform:translateY(-190px);opacity:0}}
+@keyframes s10f{to{opacity:.1}}
+@keyframes s10u{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+</style>
+<g data-part="two-sides">
+  <path class="fill" d="M306 118 H334 V340 H306Z M250 340 H390 V362 H250Z" fill="#e2b04a"/><path class="k" d="M308 126 V340 M332 126 V340 M250 340 Q320 335 390 340 L392 362 Q320 366 249 362Z"/>
+  <g class="beam"><path class="fill" d="M168 110 H472 V124 H168Z" fill="#e2b04a"/><path class="k" d="M168 112 Q320 104 472 112 L472 124 Q320 116 168 124Z"/><circle class="k" cx="320" cy="116" r="14"/></g>
+  <g class="left"><path class="k" d="M172 122 L122 252 M172 122 L222 252 M110 252 H234 Q226 288 172 290 Q118 288 110 252"/></g>
+  <g class="right"><path class="k" d="M468 122 L418 252 M468 122 L518 252 M406 252 H530 Q522 288 468 290 Q414 288 406 252"/></g>
+</g>
+<g data-part="paise"><g class="left"><g class="drop"><ellipse class="fill" cx="150" cy="240" rx="24" ry="11" fill="#ffd36b"/><ellipse class="fill" cx="194" cy="240" rx="24" ry="11" fill="#ffd36b"/><ellipse class="fill" cx="172" cy="223" rx="24" ry="11" fill="#ffd36b"/><ellipse class="d" cx="150" cy="240" rx="24" ry="11"/><ellipse class="d" cx="194" cy="240" rx="24" ry="11"/><ellipse class="d" cx="172" cy="223" rx="24" ry="11"/></g><text class="d small" x="172" y="278">− 500</text></g></g>
+<g data-part="together"><g class="right"><g class="drop2"><ellipse class="fill" cx="446" cy="240" rx="24" ry="11" fill="#ffd36b"/><ellipse class="fill" cx="490" cy="240" rx="24" ry="11" fill="#ffd36b"/><ellipse class="fill" cx="468" cy="223" rx="24" ry="11" fill="#ffd36b"/><ellipse class="r" cx="446" cy="240" rx="24" ry="11"/><ellipse class="r" cx="490" cy="240" rx="24" ry="11"/><ellipse class="r" cx="468" cy="223" rx="24" ry="11"/></g><text class="r small" x="468" y="278">+ 500</text></g></g>
+<g data-part="the-number" class="aside"><path class="fill" d="M28 34 L126 28 L130 90 L32 96Z" fill="#ffd9d2"/><path class="d" d="M28 34 L126 28 L130 90 L32 96Z"/><text class="d small" x="78" y="58">₹400</text><text class="d small" x="80" y="84">why?</text></g>
+<g data-part="entries" class="aside"><path class="fill" d="M506 24 H612 V96 H506Z" fill="#cfe0ff"/><path class="a" d="M506 24 Q560 20 612 24 V96 Q560 100 506 96Z M522 24 V97 M532 44 h40 M582 44 h18 M532 60 h34 M582 60 h18 M532 76 h42 M582 76 h18"/></g>
+<g data-part="corrections" class="aside"><path class="fill" d="M46 372 L118 334 L126 348 L54 386 L38 388Z" fill="#fff3b0"/><path class="k" d="M46 372 L118 334 L126 348 L54 386 L38 388Z M108 340 l8 14"/><text class="k small" x="110" y="410">add, never edit</text></g>
+<g data-part="compare" class="aside"><path class="fill" d="M456 330 h46 v56 h-46z M556 330 h46 v56 h-46z" fill="#d7c9f5"/><path class="v" d="M456 330 h46 v56 h-46z M556 330 h46 v56 h-46z M464 346 h30 M464 360 h30 M464 374 h20 M564 346 h30 M564 360 h30 M564 374 h20 M519 352 h22 M519 364 h22"/><text class="v small" x="529" y="412">ours and theirs</text></g>
+<g data-part="choose" class="wins"><circle class="fill" cx="320" cy="56" r="34" fill="#c9f0da"/><circle class="r" cx="320" cy="56" r="34"/><text class="r" x="320" y="66">= 0</text></g>
+</svg>
