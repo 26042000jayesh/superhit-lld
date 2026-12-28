@@ -1,0 +1,13 @@
+# Leave everything out, then let in only what the app reads.
+# So data/ (your progress), checks/ and the notes never end up in the image.
+*
+!package.json
+!curriculum.md
+!app
+!topics
+!patterns
+!problems
+!boards
+!drawings
+app/check.mjs
+**/.DS_Store

@@ -8,6 +8,37 @@ npm start      # http://localhost:4324
 
 Nothing to install, and it works offline. It needs Node 20 or newer.
 
+## With Docker
+
+```bash
+docker compose up -d --build     # http://localhost:4324
+docker compose down              # stops it. Your progress stays
+```
+
+| Your progress | Where | Used by |
+|---|---|---|
+| **Main** | The Docker volume `superhit-lld-progress` | `docker compose up -d` |
+| **Fallback** | The folder `data/` | `npm start`, or `LLD_DATA=./data docker compose up -d` |
+
+The two are separate. To copy the volume into the folder, as a backup:
+
+```bash
+docker compose cp lld:/app/data/progress.json data/progress.json
+```
+
+To start again from nothing: `docker compose down -v`. The `-v` deletes the volume, so leave it out on normal days.
+
+To publish it for Intel and Apple computers (a new number each time):
+
+```bash
+docker buildx create --name multi     # only once, ever
+docker buildx build --builder multi --platform linux/amd64,linux/arm64 -t 26042000jayesh/superhit-lld:1.0.0 -t 26042000jayesh/superhit-lld:latest --push .
+```
+
+- **Run only one at a time,** `npm start` or Docker. Both use port 4324
+- **The image holds only what the app reads.** Your progress, the checks and these notes are left out (`.dockerignore`). A new page needs a new build
+- **It only answers on `localhost`,** also in Docker. It has no login, so don't put it on a public server
+
 ## Three parts, built one at a time
 
 | Part | You read it to learn | Status |
@@ -49,8 +80,9 @@ Nothing to install, and it works offline. It needs Node 20 or newer.
 | `topics/` `patterns/` `problems/` | The pages. |
 | `boards/` | The whiteboard of each problem: every word, box and line, and the minute it's written, crossed out or wiped |
 | `app/` | The app. `npm test` checks it, `npm run check` checks the pages |
-| `data/progress.json` | Which parts you've finished, and so what's on your sheet. Not in git, so back it up if it matters |
+| `data/progress.json` | The fallback for your progress, used by `npm start`. Docker keeps its own in a volume. Not in git |
 | `checks/` | The MySQL test scripts, their output, and the fact check. `page_sql.py` runs every SQL statement on the pages |
+| `Dockerfile` `compose.yaml` | The Docker image, and how to run it |
 | `reference/` | The first plan, the original syllabus, the Redis tutor, and parked files. Older than the files above: they win |
 
 ## Good to know

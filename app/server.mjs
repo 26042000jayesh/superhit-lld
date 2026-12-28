@@ -129,6 +129,8 @@ export function createApp({ root = path.resolve(here, '..'), file = path.join(ro
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 4324);
-  createApp().listen(port, '127.0.0.1', () => console.log(`Superhit LLD: http://localhost:${port}   (Ctrl+C stops it)`))
+  // In a container, HOST is 0.0.0.0. The check on the address above still turns other computers away.
+  const app = createApp().listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Superhit LLD: http://localhost:${port}   (Ctrl+C stops it)`))
     .on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `Port ${port} is busy. Try: PORT=4400 npm start` : e.message); process.exit(1); });
+  for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { app.close(() => process.exit(0)); app.closeAllConnections(); }); // so that docker stop is quick
 }

@@ -1,0 +1,14 @@
+# docker compose up -d      then open http://localhost:4324
+services:
+  lld:
+    image: ${DOCKER_USER:-local}/superhit-lld:latest
+    build: .
+    ports:
+      - "127.0.0.1:4324:4324"              # only this computer
+    volumes:
+      - ${LLD_DATA:-progress}:/app/data    # LLD_DATA=./data uses the folder instead
+    restart: unless-stopped
+
+volumes:
+  progress:
+    name: superhit-lld-progress            # stays when the container is removed
