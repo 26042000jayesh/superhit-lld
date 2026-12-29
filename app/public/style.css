@@ -26,10 +26,10 @@ h1:focus { outline: none; }
 .clarify { --tab: #b93370; } .entities { --tab: #a9560d; } .endpoints { --tab: #6a45b8; } .tables { --tab: #11794a; } .failures { --tab: #1d3fbb; }
 .dividers a { background: var(--tab); }
 
-.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-bottom: 16px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding-bottom: 16px; }
 .top a { color: var(--ink); text-decoration: none; }
 .brand { font: 33px/1.2 Brush, cursive; margin-right: 8px; }
-.top nav { display: flex; gap: 24px; font: 20px Kalam, cursive; }
+.top nav { display: flex; gap: 20px; font: 20px Kalam, cursive; }
 .top nav a { padding: 4px 2px; }
 .top nav a[aria-current] { font-weight: 700; background: linear-gradient(transparent 62%, var(--mark) 62% 92%, transparent 92%); }
 .top label { margin-left: auto; font: 19px Kalam, cursive; }
@@ -354,3 +354,22 @@ blockquote mark { padding: 0 .16em; background: linear-gradient(transparent 14%,
   .top nav { gap: 6px 15px; font-size: 18px; } .top nav a { white-space: nowrap; } [data-room="problems"] .where { font-size: 17px; }
 }
 @media print { .clock, .side, .wb-tray { display: none; } }
+
+/* Highlights, and my notes under them */
+.hl { padding: .05em .1em .02em; margin: 0 -.1em; border-radius: 7px 4px 8px 3px; background: #aeeabb; color: #14231a; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl.here { animation: found 2.4s ease-out; } @keyframes found { 0%, 45% { box-shadow: 0 0 0 5px #1b7a43; } }
+.pen { position: absolute; z-index: 9; transform: translateX(-50%); padding: 6px 18px 5px; border: 0; border-radius: 15px 11px 16px 10px; background: #aeeabb; color: #14231a; font: 700 19px Kalam, cursive; cursor: pointer; box-shadow: 0 0 0 2px #1b2a55, 0 8px 16px -5px #0008; }
+.jot { max-width: 36em; margin: 4px 0 18px 4px; padding: 1px 0 1px 14px; border-left: 4px solid #1b7a43; transform: none; }
+.take + .jot { margin-top: 16px; }
+li > .jot { margin: 6px 0 8px; }
+.jot .said { display: block; width: 100%; margin: 0; padding: 3px 0; border: 0; background: none; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font: 20px/1.4 Kalam, cursive; color: #1b2a55; } .jot button.said { cursor: pointer; }
+.jot .said + .said { margin-top: 5px; }
+.jot textarea { display: block; width: 100%; min-height: 92px; padding: 6px 10px; border: 2px solid #1b2a55; border-radius: 9px 6px 10px 5px; resize: none; overflow: hidden; background: #fff; color: #1b2a55; font: 20px/1.4 Kalam, cursive; }
+.jot textarea:focus-visible { outline-offset: 1px; } .jot textarea::placeholder { color: #5d6985; }
+.jot .row { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; margin: 9px 0 6px; } .jot .row .btn { font-size: 21px; padding: 6px 20px; } .jot .quiet { font-size: 17px; } .jot .row .quiet:first-child { padding: 0; } .jot .row:has(> .quiet:first-child) { margin: 2px 0 0; }
+.old { max-width: 780px; margin-top: 36px; padding-top: 16px; border-top: 2px dashed var(--line); } .old h2 { font-size: 26px; margin-bottom: 10px; } .old > p { margin-bottom: 4px; color: var(--soft); }
+.says { position: fixed; z-index: 10; left: 50%; bottom: 22px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 10px 20px; border-radius: 14px 10px 15px 9px; background: #1b2a55; color: #fff; font: 19px/1.35 Kalam, cursive; } .says:empty { display: none; } .says button { border: 0; padding: 0 4px; background: none; color: #ffe45c; font: inherit; text-decoration: underline; cursor: pointer; } .says :focus-visible { outline-color: #fff; }
+.all-notes { max-width: 860px; } .all-notes h1 { font-size: clamp(42px, 5vw, 60px); line-height: 1; } .all-notes ol { list-style: none; padding: 0; }
+.all-notes li { padding: 20px 0 18px; border-top: 2px dashed var(--line); } .all-notes .quoted { margin-bottom: 8px; line-height: 1.6; } .all-notes .hl { cursor: auto; } .all-notes .jot { margin-bottom: 8px; } .all-notes li > a { font: 18px Kalam, cursive; }
+@media (prefers-reduced-motion: reduce) { .hl.here { animation: none; } }
+@media print { .pen, .says, .jot .quiet { display: none; } }

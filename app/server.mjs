@@ -10,20 +10,25 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
 export function createApp({ root = path.resolve(here, '..'), file = path.join(root, 'data', 'progress.json') } = {}) {
-  let queue = Promise.resolve();
-  async function progress() {
-    let raw;
-    try { raw = await fs.readFile(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return { parts: {} }; throw e; }
-    try { return { parts: {}, ...JSON.parse(raw) }; } catch { throw fail(500, `Your progress file is damaged: ${file}. Fix it or delete it, then reload.`); }
+  function store(file, what, empty) {
+    let queue = Promise.resolve();
+    async function read() {
+      let raw;
+      try { raw = await fs.readFile(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return empty(); throw e; }
+      try { return { ...empty(), ...JSON.parse(raw) }; } catch { throw fail(500, `Your ${what} file is damaged: ${file}. Fix it or delete it, then reload.`); }
+    }
+    // One save at a time, through a temporary file, so a crash never leaves half a file.
+    const save = (change) => (queue = queue.catch(() => {}).then(async () => {
+      const p = await read();
+      change(p);
+      await fs.mkdir(path.dirname(file), { recursive: true });
+      await fs.writeFile(`${file}.tmp`, JSON.stringify(p, null, 2));
+      await fs.rename(`${file}.tmp`, file);
+    }));
+    return [read, save];
   }
-  // One save at a time, through a temporary file, so a crash never leaves half a file.
-  const save = (change) => (queue = queue.catch(() => {}).then(async () => {
-    const p = await progress();
-    change(p);
-    await fs.mkdir(path.dirname(file), { recursive: true });
-    await fs.writeFile(`${file}.tmp`, JSON.stringify(p, null, 2));
-    await fs.rename(`${file}.tmp`, file);
-  }));
+  const [progress, save] = store(file, 'progress', () => ({ parts: {} }));
+  const [notes, saveNotes] = store(path.join(path.dirname(file), 'notes.json'), 'notes', () => ({ marks: [] })); // highlights, and what's written under them
 
   // A topic marked as read by the first version of the app counts as finished.
   const keyOf = (t) => `${{ patterns: 'P', problems: 'M' }[t.kind] || 'T'}${t.number}`;
@@ -87,6 +92,29 @@ export function createApp({ root = path.resolve(here, '..'), file = path.join(ro
       }
       return { hits };
     },
+    async 'GET /api/notes'() {
+      const [all, { marks }] = await Promise.all([load(root), notes()]);
+      return { marks: marks.map((m) => {
+        const t = all[m.kind]?.find((x) => x.number === m.number), i = t?.page?.screens.findIndex((s) => s.id === m.part) ?? -1, minute = t?.page?.screens.flatMap((s) => s.moments || []).find((x) => String(x.minute) === m.part);
+        const [where, at] = m.kind !== 'problems' ? [t?.page?.screens[i]?.title, i + 1] : m.part === 'after' ? ['the finished design', 'after'] : [minute && `minute ${m.part}, ${minute.title}`, minute && m.part];
+        return { ...m, page: t?.title || 'A page that is gone', where: where || '', href: t ? `#/${m.kind}/${m.number}${at ? `/${at}` : ''}` : '#/notes' };
+      }) };
+    },
+    async 'POST /api/note'(b) {
+      const text = (v, most) => typeof v === 'string' && v.length <= most, t = (await load(root))[['topics', 'patterns', 'problems'].find((k) => k === b.kind)]?.find((x) => x.number === b.number), known = (await notes()).marks.some((m) => m.id === b.id);
+      const there = b.kind === 'problems' ? b.part === 'after' || t?.page?.screens.some((s) => s.moments.some((m) => String(m.minute) === b.part)) : t?.page?.screens.some((s) => s.id === b.part);
+      if (!text(b.id, 40) || !/^[\w-]{8,}$/.test(b.id) || !text(b.quote, 3000) || !b.quote.trim() || !text(b.before, 80) || !text(b.after, 80)) throw fail(400, 'That highlight is not complete. Reload the page.');
+      if (!known && (!t?.page || !there)) throw fail(400, 'That page does not exist. Reload.');
+      if (!Array.isArray(b.notes) || b.notes.length > 50 || !b.notes.every((n) => text(n?.text, 5000) && n.text.trim())) throw fail(400, 'That note is too long. Up to about 800 words, please.');
+      const date = (v) => (Number.isNaN(Date.parse(v)) ? new Date().toISOString() : new Date(v).toISOString());
+      const mark = { id: b.id, at: date(b.at), kind: b.kind, number: b.number, part: b.part, quote: b.quote, before: b.before, after: b.after, notes: b.notes.map((n) => ({ text: n.text, at: date(n.at) })) };
+      await saveNotes((p) => { const i = p.marks.findIndex((m) => m.id === b.id); if (i < 0) p.marks.unshift(mark); else p.marks[i] = { ...p.marks[i], notes: mark.notes }; });
+      return { ok: true };
+    },
+    async 'POST /api/note/remove'(b) {
+      await saveNotes((p) => { p.marks = p.marks.filter((m) => m.id !== b.id); });
+      return { ok: true };
+    },
     async 'POST /api/part'(b) {
       const t = (await load(root))[['patterns', 'problems'].includes(b.kind) ? b.kind : 'topics'].find((x) => x.number === b.number), part = t?.page?.screens.find((s) => s.id === b.part);
       if (!part) throw fail(400, 'That part does not exist. Reload the page.');
@@ -102,7 +130,7 @@ export function createApp({ root = path.resolve(here, '..'), file = path.join(ro
   async function body(req) {
     if (!/^application\/json/.test(req.headers['content-type'] || '')) throw fail(400, 'Send JSON.');
     let raw = '';
-    for await (const c of req) { raw += c; if (raw.length > 10_000) throw fail(413, 'Too large.'); }
+    for await (const c of req) { raw += c; if (raw.length > 300_000) throw fail(413, 'Too large.'); }
     try { return JSON.parse(raw) || {}; } catch { throw fail(400, 'That is not valid JSON.'); }
   }
   const send = (res, code, out, type = 'application/json; charset=utf-8') => {

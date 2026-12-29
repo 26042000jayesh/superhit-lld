@@ -12,10 +12,10 @@ Nothing to install, and it works offline. It needs Node 20 or newer.
 
 ```bash
 docker compose up -d --build     # http://localhost:4324
-docker compose down              # stops it. Your progress stays
+docker compose down              # stops it. Your progress and notes stay
 ```
 
-| Your progress | Where | Used by |
+| Your progress and notes | Where | Used by |
 |---|---|---|
 | **Main** | The Docker volume `superhit-lld-progress` | `docker compose up -d` |
 | **Fallback** | The folder `data/` | `npm start`, or `LLD_DATA=./data docker compose up -d` |
@@ -24,20 +24,28 @@ The two are separate. To copy the volume into the folder, as a backup:
 
 ```bash
 docker compose cp lld:/app/data/progress.json data/progress.json
+docker compose cp lld:/app/data/notes.json data/notes.json
 ```
 
-To start again from nothing: `docker compose down -v`. The `-v` deletes the volume, so leave it out on normal days.
+To start again from nothing: `docker compose down -v`. The `-v` deletes the volume, with your progress and all your notes, so leave it out on normal days.
 
 To publish it for Intel and Apple computers (a new number each time):
 
 ```bash
 docker buildx create --name multi     # only once, ever
-docker buildx build --builder multi --platform linux/amd64,linux/arm64 -t 26042000jayesh/superhit-lld:1.0.0 -t 26042000jayesh/superhit-lld:latest --push .
+docker buildx build --builder multi --platform linux/amd64,linux/arm64 -t 26042000jayesh/superhit-lld:1.1.0 -t 26042000jayesh/superhit-lld:latest --push .
 ```
 
 - **Run only one at a time,** `npm start` or Docker. Both use port 4324
 - **The image holds only what the app reads.** Your progress, the checks and these notes are left out (`.dockerignore`). A new page needs a new build
 - **It only answers on `localhost`,** also in Docker. It has no login, so don't put it on a public server
+
+## Highlights and notes
+
+- **Select any words** on a page and press **Highlight**. A box opens for your question, thought or answer. Leave it empty if you only want the highlight
+- **Press a highlight** to add another note under it, such as the answer to an earlier question
+- **My notes** (top of the page) lists all of them, and each one links back to its place
+- They're saved in `notes.json`, next to `progress.json`. If a page is edited later, each highlight looks for its own words again. If they're gone, it moves to the end of that page
 
 ## Three parts, built one at a time
 
@@ -81,6 +89,7 @@ docker buildx build --builder multi --platform linux/amd64,linux/arm64 -t 260420
 | `boards/` | The whiteboard of each problem: every word, box and line, and the minute it's written, crossed out or wiped |
 | `app/` | The app. `npm test` checks it, `npm run check` checks the pages |
 | `data/progress.json` | The fallback for your progress, used by `npm start`. Docker keeps its own in a volume. Not in git |
+| `data/notes.json` | Your highlights and notes, kept in the same places as your progress. Not in git |
 | `checks/` | The MySQL test scripts, their output, and the fact check. `page_sql.py` runs every SQL statement on the pages |
 | `Dockerfile` `compose.yaml` | The Docker image, and how to run it |
 | `reference/` | The first plan, the original syllabus, the Redis tutor, and parked files. Older than the files above: they win |

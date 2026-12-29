@@ -50,7 +50,7 @@ const stepOf = (t, i) => t.parts.findIndex((p) => p.moments.some((m) => m.minute
 export const lastMinute = (t) => t.parts.at(-1).moments.at(-1).minute;
 
 /** The problem page. `save(part, done)` stores a finished step, `go(minute or 'after')` changes the address. */
-export function problemPage(main, t, minute, { calm, save, go }) {
+export function problemPage(main, t, minute, { calm, save, go, leave, shown }) {
   const all = t.parts.flatMap((p) => p.moments), small = matchMedia('(max-width: 900px)');
   main.innerHTML = `<article class="prob" data-n="${t.number}">
     <div class="where"><a href="#/problems">All problems</a><b>${esc(t.title)}</b><a href="#/problems/${t.number}/after">The finished design</a></div>
@@ -66,10 +66,12 @@ export function problemPage(main, t, minute, { calm, save, go }) {
     $('#size').textContent = small.matches ? (wide ? 'Look closer' : 'See the whole board') : wide ? 'Put the board beside my notes' : 'Make the board bigger';
   };
   function at(minute, live = false) {
+    leave();
     i = Math.max(0, all.findIndex((m) => m.minute === minute));
     const m = all[i], k = stepOf(t, i), p = t.parts[k], first = p.moments[0] === m, last = p.moments.at(-1) === m, end = i === all.length - 1;
     notes.innerHTML = `<p class="hand">Minute ${m.minute}, ${esc(p.name)}</p>${first ? `<p class="self">I ask myself: ${esc(p.ask)}</p>` : ''}<h1 tabindex="-1">${esc(m.title)}</h1>${m.html}
       ${last ? `<div class="keep"><p class="hand">✓ I have ${esc(p.leave)}</p>${p.onward ? `<p>${p.onward}</p>` : ''}<h2>The rule to keep</h2><p class="rule-line">${p.rule}</p></div>` : ''}`;
+    notes.dataset.note = `problems/${t.number}/${m.minute}`; shown();
     board.at(m.minute, live); size();
     next.textContent = end ? (p.done ? 'See the finished design' : 'Got it, show the finished design') : last && !p.done ? `Got it, on to ${t.parts[k + 1].name}` : 'Next';
     $('#prev').disabled = i === 0; $('#undo').hidden = !(last && p.done); $('.error').textContent = '';
@@ -107,7 +109,7 @@ export function afterPage(main, t, { calm, stamp, day }) {
     <p class="lead">${left.length ? `Not on your sheet yet: ${left.map((p) => `<a href="#/problems/${t.number}/${p.moments[0].minute}">${esc(p.name)}</a>`).join(', ')}.` : 'Six steps, one board. Here it is as it was when the time was up.'}</p>
     <figure class="final"><div class="board"></div>${left.length ? '' : stamp(day)}</figure>
     <div class="acts"><button type="button" class="btn" id="play">Play the 45 minutes in ${Math.round(all.length * 0.95)} seconds</button><p class="hand" id="said" role="status"></p></div>
-    <div class="text">${t.after}</div>
+    <div class="text" data-note="problems/${t.number}/after">${t.after}</div>
     <div class="acts"><a class="btn" href="#/problems">All problems</a><a class="hand" href="#/sheet">Open my sheet</a></div></article>`;
   const board = drawBoard(main.querySelector('.board'), t.board), said = main.querySelector('#said'), play = main.querySelector('#play'), name = play.textContent;
   board.at(lastMinute(t));

@@ -1,5 +1,6 @@
 import { LINES, lineOf, room, cloth, BLOCK, switchBox, mapHtml, mapLive } from './patterns.js';
 import { problemPage, afterPage, shelf, framework } from './problems.js';
+import { notebook } from './notes.js';
 
 const main = document.getElementById('main'), q = document.getElementById('q'), nav = document.getElementById('nav');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -10,7 +11,7 @@ const link = (t, at = '') => `#/${t.kind || 'topics'}/${t.number}${at ? `/${at}`
 async function api(path, body) {
   let res;
   try { res = await fetch(`/api/${path}`, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
-  catch { throw new Error("Can't reach the app. In the Superhit-LLD folder, run npm start, then reload."); }
+  catch { throw Object.assign(new Error("Can't reach the app. In the Superhit-LLD folder, run docker compose up -d (or npm start), then reload."), { offline: true }); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Something went wrong. Reload the page.');
   return data;
@@ -88,7 +89,7 @@ async function part(kind, number, at) {
   const i = Math.min(Math.max(at, 1), t.parts.length) - 1, p = t.parts[i], last = i === t.parts.length - 1;
   const onward = last ? link(t, 'end') : link(t, i + 2), saved = added; added = '';
   title(`${p.title}, ${t.title}`);
-  main.innerHTML = `${printed ? cloth(t, ticked) : ''}<article class="page">
+  main.innerHTML = `${printed ? cloth(t, ticked) : ''}<article class="page" data-note="${kind}/${number}/${p.id}">
     <div class="where"><a href="${printed ? '#/patterns' : link(t)}">${printed ? 'The map' : esc(t.title)}</a>${printed ? `<b>${esc(t.title)}</b>` : ''}<span>Part ${i + 1} of ${t.parts.length}, ${mins([p])}</span></div>
     ${bar(t, i + 1)}
     <p class="added" role="status">${saved ? `<b>On my sheet now:</b> ${saved}` : ''}</p>
@@ -236,6 +237,7 @@ function rulesOnly(t) {
 
 // ---------- Problems ----------
 let live = null;
+const pad = notebook(main, api);
 const stamp = (d) => `<svg class="stamp" viewBox="0 0 220 220" role="img" aria-label="Stamped Shabash, ${d}"><circle cx="110" cy="110" r="100" stroke-width="9"/><circle cx="110" cy="110" r="83" stroke-width="3"/><text x="110" y="113" font-size="46">Shabash</text><text x="110" y="146" font-size="23">${d}</text></svg>`;
 async function problem(n, at) {
   const t = await api(`problem?n=${n}`);
@@ -247,7 +249,7 @@ async function problem(n, at) {
   document.documentElement.dataset.problem = n; // each problem has its own colours
   if (at === 'after') return afterPage(main, t, { calm, stamp, day: finished(t) ? lastDay(t) : '' });
   const all = t.parts.flatMap((p) => p.moments), open = t.parts.find((p) => !p.done) || t.parts[0];
-  live = problemPage(main, t, all.some((m) => m.minute === Number(at)) ? Number(at) : open.moments[0].minute, { calm, go: (to) => { location.hash = `#/problems/${n}/${to}`; }, save: (part, done) => api('part', { kind: 'problems', number: n, part, done }) });
+  live = problemPage(main, t, all.some((m) => m.minute === Number(at)) ? Number(at) : open.moments[0].minute, { calm, leave: pad.leave, shown: pad.attach, go: (to) => { location.hash = `#/problems/${n}/${to}`; }, save: (part, done) => api('part', { kind: 'problems', number: n, part, done }) });
 }
 
 // ---------- My sheet ----------
@@ -317,18 +319,20 @@ async function show(hash) {
     else if (m && /^\d+$/.test(at)) await part(kind, n, Number(at));
     else if (at === 'end') await end(kind, n);
     else if (m) { const t = await one(kind, n), next = t.parts?.findIndex((p) => !p.done); await (at === 'rules' ? rulesOnly(t) : kind === 'patterns' && t.parts ? part(kind, n, next + 1 || 1) : overview(t)); }
-    else await ({ '#/sheet': sheet, '#/topics': all, '#/patterns': trainMap, '#/problems': async () => { const d = await api('problems'); title('Problems'); shelf(main, d); }, '#/framework': async () => { const d = await api('framework'); title('A new problem'); framework(main, d); } }[hash] || home)();
+    else await ({ '#/sheet': sheet, '#/topics': all, '#/patterns': trainMap, '#/problems': async () => { const d = await api('problems'); title('Problems'); shelf(main, d); }, '#/framework': async () => { const d = await api('framework'); title('A new problem'); framework(main, d); }, '#/notes': async () => { await pad.list(); title('My notes'); } }[hash] || home)();
   } catch (e) {
     main.innerHTML = `<article class="page"><h1>This page didn't load</h1><p class="lead">${esc(e.message)}</p><div class="acts"><a class="btn plain" href="#/">Home</a></div></article>`;
   }
-  if (!land()) scrollTo(0, 0);
+  const landed = land();
+  if (!landed) scrollTo(0, 0);
+  await pad.attach();
 }
 /** Where a page sits in the notebook, so it turns the right way. */
-const place = (hash) => { const m = hash.match(/^#\/(topics|patterns|problems)\/(\d+)(?:\/(\w+))?$/); return m ? ({ patterns: 5000, problems: 7000 }[m[1]] || 0) + Number(m[2]) * 100 + (m[3] === 'end' || m[3] === 'after' ? 99 : m[3] === 'rules' ? 0.5 : Number(m[3]) || 0) : { '#/topics': 50, '#/patterns': 5000, '#/problems': 7000, '#/framework': 7050, '#/sheet': 9000 }[hash] ?? 0; };
+const place = (hash) => { const m = hash.match(/^#\/(topics|patterns|problems)\/(\d+)(?:\/(\w+))?$/); return m ? ({ patterns: 5000, problems: 7000 }[m[1]] || 0) + Number(m[2]) * 100 + (m[3] === 'end' || m[3] === 'after' ? 99 : m[3] === 'rules' ? 0.5 : Number(m[3]) || 0) : { '#/topics': 50, '#/patterns': 5000, '#/problems': 7000, '#/framework': 7050, '#/sheet': 9000, '#/notes': 9100 }[hash] ?? 0; };
 let from = null;
 async function route() {
   const hash = location.hash || '#/', back = from !== null && place(hash) < place(from), turn = from !== null && from !== hash && !calm.matches && document.startViewTransition;
-  from = hash;
+  from = hash; pad.leave();
   const minute = live && hash.match(/^#\/problems\/(\d+)\/(\d+)$/); // the next minute of the same problem: same page, only the notes and the board change
   if (minute && Number(minute[1]) === live.n && live.has(Number(minute[2]))) return live.at(Number(minute[2]));
   if (!turn) return show(hash);

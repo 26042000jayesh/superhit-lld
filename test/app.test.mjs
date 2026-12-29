@@ -180,3 +180,26 @@ test('a problem shows its minutes and board, saves finished steps apart from top
   const hit = (await get('search?q=taken%20for')).hits.find((h) => h.kind === 'problems');
   assert.equal(hit.part, 24);
 }));
+
+test('highlights keep their notes, in order, apart from progress, and bad ones are refused', () => running(async ({ base, file, get, post }) => {
+  const send = (body, at = 'note') => fetch(`${base}/api/${at}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const mark = (id, more) => ({ id, at: '2026-12-30T01:00:00.000Z', kind: 'topics', number: 11, part: 'gap', quote: 'two requests', before: 'When ', after: ' come', notes: [], ...more });
+  const part = (await get('topics')).topics.find((t) => t.number === 11).parts[0].id, one = mark('aaaaaaaa-1', { part });
+  assert.deepEqual(await get('notes'), { marks: [] });
+  assert.equal((await send(one)).status, 200);
+  assert.equal((await send({ ...one, notes: [{ text: 'Why not a queue?' }, { text: 'It is slower.' }] })).status, 200);
+  await Promise.all(Array.from({ length: 20 }, (_, i) => send(mark(`bbbbbbbb-${i}`, { kind: 'problems', number: 4, part: i % 2 ? '24' : 'after' }))));
+  const { marks } = await get('notes'), mine = marks.find((m) => m.id === one.id);
+  assert.equal(marks.length, 21);
+  assert.deepEqual(mine.notes.map((n) => n.text), ['Why not a queue?', 'It is slower.']); assert.equal(mine.href, '#/topics/11/1'); assert.ok(mine.where);
+  assert.equal(marks.find((m) => m.part === '24').href, '#/problems/4/24'); assert.match(marks.find((m) => m.part === '24').where, /^minute 24/);
+  for (const bad of [{ id: '../x' }, { quote: '' }, { quote: 'x'.repeat(3001) }, { part: 'nope' }, { kind: '__proto__' }, { number: 99 }, { notes: 'hi' }, { notes: [{ text: ' ' }] }, { notes: [{ text: 'x'.repeat(5001) }] }]) assert.equal((await send(mark('cccccccc-1', { part, ...bad }))).status, 400, JSON.stringify(bad).slice(0, 60));
+  assert.equal((await post({ number: 11, part, done: true })).status, 200);
+  assert.equal((await send({ id: one.id }, 'note/remove')).status, 200);
+  assert.equal((await get('notes')).marks.length, 20);
+  assert.deepEqual(Object.keys(JSON.parse(await fs.readFile(file, 'utf8'))), ['parts'], 'progress has only progress');
+  const notes = path.join(path.dirname(file), 'notes.json');
+  await fs.writeFile(notes, '{oops');
+  assert.match((await get('notes')).error, /notes file is damaged/); assert.equal((await send(one)).status, 500); assert.equal(await fs.readFile(notes, 'utf8'), '{oops');
+  assert.ok((await get('topics')).topics.length, 'the pages still open');
+}));
