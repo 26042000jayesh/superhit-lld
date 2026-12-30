@@ -188,7 +188,7 @@ He opens a problem and reads it like a real interview, from the candidate's chai
 
 ```text
 Superhit-LLD/
-  README.md   curriculum.md   tutor.md
+  README.md (for visitors)   NOTES.md (status)   curriculum.md   tutor.md
   topics/NN-<slug>.md   patterns/NN-<slug>.md   problems/NN-<slug>.md
   checks/run.py   checks/services.py (two databases)   checks/topics.py   checks/patterns.py (and patterns_people, _twice, _shape)   checks/page_sql.py (runs the printed SQL)   checks/recipes.mjs and retries.mjs (run the printed Node code)   checks/stops.mjs (cuts it after every step)   checks/limits.mjs (how many a second)   checks/fact-check.md
   checks/problems.mjs (runs each finished design)
@@ -240,7 +240,7 @@ A confident wrong page is worse than no page.
 - A `Not checked` claim can't be a rule. Remove it or mark it on the page
 - If you taught something differently from the curriculum, say so
 
-**Then** update Status in `README.md`, so a new chat knows where to start.
+**Then** update Status in `NOTES.md`, so a new chat knows where to start.
 
 ## Traps already confirmed
 

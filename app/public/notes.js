@@ -25,7 +25,7 @@ export function find(text, { quote, before, after }) {
 }
 
 export function notebook(main, api) {
-  let marks = null, root = null, open = null, jump = null, lost = [], turn = 0; // open: { id, at (which note, or -1 for a new one), text }
+  let marks = null, root = null, open = null, jump = null, lost = [], turn = 0, over = null; // open: { id, at (which note, or -1 for a new one), text }
   const load = async (again) => (marks = !marks || again ? (await api('notes')).marks : marks);
   const mine = () => marks.filter((m) => `${m.kind}/${m.number}/${m.part}` === root?.dataset.note);
   const spots = (id) => [...root.querySelectorAll(`mark.hl[data-id="${id}"]`)];
@@ -67,7 +67,7 @@ export function notebook(main, api) {
     const el = document.createElement('div');
     el.className = `jot${on ? ' open' : ''}`; el.dataset.id = m.id; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'My notes on this highlight');
     el.innerHTML = m.notes.map((n, i) => (on && open.at === i ? editor(open.text) : `<button type="button" class="said" data-do="edit" data-at="${i}" title="Change this note">${esc(n.text)}</button>`)).join('')
-      + (on ? (open.at === -1 ? editor(open.text) : '') : `<div class="row"><button type="button" class="quiet" data-do="add">${m.notes.length ? 'Add to this' : 'Add a note'}</button>${linked ? '<button type="button" class="quiet" data-do="remove">Remove highlight</button>' : ''}</div>`);
+      + (on ? (open.at === -1 ? editor(open.text) : '') : `<div class="row${m.notes.length && !linked ? ' more' : ''}"><button type="button" class="quiet" data-do="add">${m.notes.length ? 'Add to this' : 'Add a note'}</button>${linked ? '<button type="button" class="quiet" data-do="remove">Remove highlight</button>' : ''}</div>`);
     return el;
   }
   /** Draw every note again, each under the paragraph, list item, table or box where its highlight ends. */
@@ -82,6 +82,7 @@ export function notebook(main, api) {
       if (li) li.append(el); else (under.get(home) || home).after(el);
       under.set(home, el);
     }
+    number();
     if (lost.length) {
       const el = document.createElement('section'); el.className = 'old';
       el.innerHTML = '<h2>Notes on words that have changed</h2>';
@@ -90,6 +91,24 @@ export function notebook(main, api) {
     }
     const area = focus && root.querySelector('.jot textarea');
     if (area) { grow(area); area.focus({ preventScroll: true }); area.setSelectionRange(area.value.length, area.value.length); const r = area.getBoundingClientRect(); if (r.bottom + 80 > innerHeight || r.top < 0) area.scrollIntoView({ block: 'center' }); }
+  }
+  /** 1, 2, 3 down the page, on each note and at the end of its highlight. A highlight with no note has no number. */
+  function number() {
+    root.querySelectorAll('mark.hl[data-n]').forEach((x) => { delete x.dataset.n; });
+    let n = 0;
+    for (const el of root.querySelectorAll('.jot')) {
+      const { id } = el.dataset;
+      if (!el.querySelector('.said, textarea')) continue;
+      el.dataset.n = ++n; el.setAttribute('aria-label', `My notes on highlight ${n}`);
+      const all = spots(id); all.at(-1).dataset.n = n;
+      all.find((x) => x.tabIndex === 0)?.setAttribute('aria-label', `Highlight ${n}: ${tidy(marks.find((x) => x.id === id).quote)}`);
+    }
+    light();
+  }
+  /** Point at a highlight or its note, and both light up. So does the one being written. */
+  function light() {
+    const id = over || open?.id;
+    root?.querySelectorAll('mark.hl, .jot[data-n]').forEach((x) => x.classList.toggle('lit', x.dataset.id === id && !!root.querySelector(`.jot[data-n][data-id="${id}"]`)));
   }
   const grow = (a) => { a.style.height = 'auto'; a.style.height = `${a.scrollHeight + 4}px`; };
 
@@ -183,6 +202,9 @@ export function notebook(main, api) {
     }
     if (e.target.closest('mark.hl') && !e.target.closest('a') && getSelection().isCollapsed) show(id);
   });
+  const point = (e) => { const id = e.target.closest?.('mark.hl, .jot')?.dataset.id || null; if (root && id !== over) { over = id; light(); } };
+  main.addEventListener('mouseover', point); main.addEventListener('focusin', point);
+  main.addEventListener('mouseleave', () => { over = null; light(); });
   main.addEventListener('input', (e) => { if (!open || !e.target.matches('.jot textarea')) return; open.text = e.target.value; grow(e.target); e.target.closest('.jot').querySelector('[data-do="done"]').textContent = open.text.trim() ? 'Save' : 'Done'; });
   main.addEventListener('focusout', (e) => { if (e.target.matches('.jot textarea')) keep(); });
   main.addEventListener('keydown', (e) => {
@@ -194,7 +216,7 @@ export function notebook(main, api) {
 
   return {
     /** Before the page changes: save what's in the box. */
-    leave() { keep(); turn++; open = null; root = null; pen.hidden = true; },
+    leave() { keep(); turn++; open = null; over = null; root = null; pen.hidden = true; },
     /** After a page is drawn: show its highlights. */
     async attach() {
       root = main.querySelector('[data-note]'); lost = [];

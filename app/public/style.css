@@ -351,18 +351,23 @@ blockquote mark { padding: 0 .16em; background: linear-gradient(transparent 14%,
   .clock { overflow-x: auto; padding-bottom: 4px; } .clock div { flex: none !important; } .clock div > span { flex-wrap: nowrap; } .clock button { min-width: 42px; height: 42px; }
   .final .stamp { right: -4px; bottom: -40px; }
   .fresh-start dl div { grid-template-columns: 1fr; gap: 4px; }
-  .top nav { gap: 6px 15px; font-size: 18px; } .top nav a { white-space: nowrap; } [data-room="problems"] .where { font-size: 17px; }
+  .top nav { flex-wrap: wrap; gap: 2px 15px; font-size: 18px; } .top nav a { white-space: nowrap; } [data-room="problems"] .where { font-size: 17px; }
 }
 @media print { .clock, .side, .wb-tray { display: none; } }
 
 /* Highlights, and my notes under them */
 .hl { padding: .05em .1em .02em; margin: 0 -.1em; border-radius: 7px 4px 8px 3px; background: #aeeabb; color: #14231a; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl[data-n]::after, .jot[data-n]::before { content: attr(data-n); content: attr(data-n) / ""; display: inline-block; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #1b7a43; color: #fff; font: 700 13px/21px Atkinson, sans-serif; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hl[data-n]::after { display: inline; padding: 2px 6px 1px; margin: 0 1px 0 5px; line-height: 1; vertical-align: .1em; } /* inline, so it stays on the line of the last word */
+.hl.lit { background: #7fdc96; box-shadow: 0 0 0 2px #1b7a43; } .jot.lit { background: #e3f7e8; }
 .hl.here { animation: found 2.4s ease-out; } @keyframes found { 0%, 45% { box-shadow: 0 0 0 5px #1b7a43; } }
 .pen { position: absolute; z-index: 9; transform: translateX(-50%); padding: 6px 18px 5px; border: 0; border-radius: 15px 11px 16px 10px; background: #aeeabb; color: #14231a; font: 700 19px Kalam, cursive; cursor: pointer; box-shadow: 0 0 0 2px #1b2a55, 0 8px 16px -5px #0008; }
-.jot { max-width: 36em; margin: 4px 0 18px 4px; padding: 1px 0 1px 14px; border-left: 4px solid #1b7a43; transform: none; }
+.jot { position: relative; max-width: 36em; margin: 4px 0 14px 9px; padding: 1px 8px 1px 20px; border-left: 4px solid #1b7a43; transform: none; }
 .take + .jot { margin-top: 16px; }
 li > .jot { margin: 6px 0 8px; }
 .jot .said { display: block; width: 100%; margin: 0; padding: 3px 0; border: 0; background: none; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font: 20px/1.4 Kalam, cursive; color: #1b2a55; } .jot button.said { cursor: pointer; }
+.jot[data-n]::before { position: absolute; left: -12px; top: 7px; }
+@media (hover: hover) { .jot:has(.more) { padding-right: 100px; } .jot .row.more { position: absolute; right: 8px; bottom: 5px; margin: 0; opacity: 0; } .jot:hover .more, .jot:focus-within .more { opacity: 1; } }
 .jot .said + .said { margin-top: 5px; }
 .jot textarea { display: block; width: 100%; min-height: 92px; padding: 6px 10px; border: 2px solid #1b2a55; border-radius: 9px 6px 10px 5px; resize: none; overflow: hidden; background: #fff; color: #1b2a55; font: 20px/1.4 Kalam, cursive; }
 .jot textarea:focus-visible { outline-offset: 1px; } .jot textarea::placeholder { color: #5d6985; }
